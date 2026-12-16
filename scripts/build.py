@@ -1,23 +1,29 @@
 """Build the data files for the El Nino ski map.
 
-Inputs (all primary or authoritative sources, fetched earlier into /home/claude/data and /home/claude/ne):
+Inputs (primary or authoritative sources; see README for how each was pulled):
   - NOAA CPC seasonal outlooks (issued 2026-11-19) via the NWS mapservices ArcGIS REST service
   - NRCS SNOTEL snow water equivalent, % of 1991-2020 median (today + Feb 1 / Apr 1 of 1983, 1998, 2016)
   - OpenSkiMap (OpenStreetMap-derived) ski area locations and lift-served elevations
   - Natural Earth 1:10m vectors (land, states, lakes, rivers, roads, places)
   - US Census county/state boundaries via the us-atlas package
-Outputs: compact JSON files in /home/claude/site
+Outputs: layers.json, base_w.json, base_ne.json and the boosted hillshades at the repo root,
+plus data/raw/ridge.json (the header ridgelines embedded in index.html).
+
+Run from the repo root after the two fetch steps:  python scripts/build.py
 """
-import json, csv, glob, math
+import json, csv, glob, math, os
 from collections import defaultdict
 from shapely.geometry import shape, mapping, box, Point
 from shapely.ops import unary_union
 import numpy as np
 from PIL import Image
 
-NE_DIR = '/home/claude/ne/'
-DATA = '/home/claude/data/'
-SITE = '/home/claude/site/'
+# Paths are relative to the repository root, so run this as: python scripts/build.py
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+NE_DIR = ROOT + 'data/natural_earth/'   # filled by scripts/fetch_natural_earth.sh
+DATA = ROOT + 'data/raw/'               # primary data pulled for this build (see README)
+BOUND = ROOT + 'data/boundaries/'       # filled by scripts/make_boundaries.js
+SITE = ROOT                             # the page and its data files live at the root
 meta = json.load(open(DATA + 'rasters_meta.json'))
 
 # Window boxes match the hillshade raster bounds so every layer lines up
@@ -158,8 +164,8 @@ def cpc_at(var, seas, x, y):
     return best
 
 # ---------- 3. Article regions from real boundaries ----------
-counties = json.load(open(DATA + 'counties.geojson'))['features']
-ustates = json.load(open(DATA + 'states_usatlas.geojson'))['features']
+counties = json.load(open(BOUND + 'counties.geojson'))['features']
+ustates = json.load(open(BOUND + 'states_usatlas.geojson'))['features']
 S = {f['properties']['name']: shape(f['geometry']) for f in ustates}
 C = {f['id']: shape(f['geometry']) for f in counties}
 cnames = {f['id']: f['properties']['name'] for f in counties}
@@ -176,7 +182,7 @@ Q_MORE = ("Long-range forecasts suggest more snow than normal in California (inc
           "Lake Tahoe), Nevada, New Mexico, Southern Colorado and central and southern Utah.")
 Q_CEN = "Forecasters say it is not yet clear how central Colorado will be affected; March and April are the best bet."
 Q_NNE = "The forecast for northern New England is unclear, with the possibility of near or above average snowfall."
-Q_NY = ("The Northeast, including upstate New York, is expected to be warmer and wetter; "
+Q_NY = ("The Northeast, including upstate New York, is expected to be warmer, with above-normal precipitation; "
         "it is unclear whether that means snow or rain.")
 Q_SNE = "Southern New England is among the regions likely to see less snow than average."
 
@@ -290,6 +296,27 @@ for name, g in S.items():
         continue
     loc.append({'type': 'Feature', 'properties': {}, 'geometry': rnd(g.simplify(0.15, preserve_topology=True), 2)})
 
+# ---------- 5b. Station names ----------
+# Names come from a public mirror of NRCS station metadata (data/raw/stations.geojson), with NRCS's own
+# current names (from its Dec. 16, 2026 report header) overriding it for the 66 stations behind resort figures.
+NRCS_NAMES = {"1041":"Beaver Ck Village","332":"Ben Lomond Peak","333":"Ben Lomond Trail","335":"Berthoud Summit","340":"Big Meadow","356":"Blue Lakes","366":"Brighton","380":"Butte","1067":"Carson Pass","387":"Cascade #2","1039":"Cascade Mountain","390":"Castle Valley","415":"Copper Mountain","428":"Css Lab","457":"Dry Lake","463":"Echo Peak","921":"Elk Cabin","1049":"Forestdale Creek","485":"Fremont Pass","505":"Grizzly Peak","508":"Hagans Meadow","518":"Heavenly Valley","531":"Hoosier Pass","1050":"Horse Meadow","935":"Jackwhacker Gulch","970":"Jones Pass","564":"Lake Eldora","580":"Lily Pond","582":"Little Bear","586":"Lizard Head Pass","602":"Loveland Basin","615":"Marlette Lake","1040":"Mccoy Park","626":"Midway Valley","628":"Mill-D North","629":"Mineral Creek","652":"Mt Rose Ski Area","669":"North Lost Trail","784":"Palisades Tahoe","1170":"Palo","701":"Porphyry Creek","709":"Rabbit Ears","713":"Red Mountain Pass","715":"Red River Pass #2","1100":"Saint Elmo","922":"Santa Fe","1128":"Sargents Mesa","737":"Schofield Pass","739":"Scotch Creek","766":"Snowbird","780":"Spud Mountain","809":"Tahoe City Cross","1168":"Taos Powderhorn","814":"Thaynes Canyon","820":"Timpanogos Divide","934":"Tolby","825":"Tower","834":"Truckee #2","840":"Upper San Juan","1141":"Upper Taylor","842":"Vail Mountain","846":"Virginia Lakes Ridge","848":"Ward Creek #3","853":"Webster Flat","854":"Wesner Springs","874":"Wolf Creek Summit","750":"Sheldon"}
+mirror = {}
+for f in json.load(open(DATA + 'stations.geojson'))['features']:
+    p = f['properties']
+    if p['network'] == 'SNOTEL':
+        sid, st, _ = p['code'].split('_')
+        mirror[(sid, st)] = p['name']
+for s_ in snotel:
+    s_['nm'] = NRCS_NAMES.get(s_['id']) or mirror.get((s_['id'], s_['st']))
+byid = {(s_['id'], s_['st']): s_ for s_ in snotel}
+for r in out_res:
+    if r.get('sn'):
+        r['snd'] = []
+        for code in r['sn']:
+            sid, st = code.split()
+            s_ = byid[(sid, st)]
+            r['snd'].append([s_['nm'] or 'SNOTEL ' + sid, round(km(r['lat'], r['lon'], s_['y'], s_['x'])), s_['ft']])
+
 boundsJ = {k: meta[k]['bounds'] for k in meta}
 payload = {
     'issued': issued_ms, 'bounds': boundsJ,
@@ -302,9 +329,23 @@ for k in base:
 
 # ---------- 7. Hillshade contrast boost (multiply-blended in the page) ----------
 for k in ('w', 'ne'):
-    im = np.asarray(Image.open(SITE + f'hs_{k}.jpg').convert('L')).astype(np.float32)
+    im = np.asarray(Image.open(DATA + f'hs_{k}_orig.jpg').convert('L')).astype(np.float32)
     im = 255 - np.clip((255 - im) * 1.9, 0, 255)
     Image.fromarray(im.astype(np.uint8)).save(SITE + f'hs_{k}.jpg', quality=78)
+
+# ---------- 8. Header ridgelines ----------
+# Two real west-east elevation transects across the Colorado Rockies (39.55N and 39.05N, -107.6 to -104.9),
+# sampled from the same elevation raster as the map; index.html embeds these two SVG paths.
+el = np.asarray(Image.open(SITE + 'el_w.png').convert('L')).astype(float) * 16
+mercY = lambda lat: math.log(math.tan(math.pi/4 + math.radians(lat)/2))
+s0, w0, n0, e0 = meta['W']['bounds']
+def ridge(lat, lo=1200, hi=4400, h=100):
+    row = int((mercY(n0) - mercY(lat)) / (mercY(n0) - mercY(s0)) * el.shape[0])
+    xs = np.linspace((-107.6 - w0)/(e0 - w0)*el.shape[1], (-104.9 - w0)/(e0 - w0)*el.shape[1], 300)
+    prof = np.convolve([el[row-1:row+2, int(x)].max() for x in xs], np.ones(3)/3, mode='same')
+    pts = [(i/(len(prof)-1)*1000, min(h, max(0, h - (v-lo)/(hi-lo)*h))) for i, v in enumerate(prof)]
+    return 'M0,%d ' % h + ' '.join(f'L{x:.1f},{y:.1f}' for x, y in pts) + f' L1000,{h} Z'
+json.dump({'front': ridge(39.55), 'back': ridge(39.05)}, open(DATA + 'ridge.json', 'w'))
 
 # quick report
 for r in out_res:

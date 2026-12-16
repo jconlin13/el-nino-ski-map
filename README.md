@@ -20,9 +20,31 @@ The full method, including how the article's regions were drawn, is in the page'
 
 ## Files
 
-- `index.html`: the page (styles and script inline)
-- `layers.json`: outlook bands, article regions, SNOTEL stations and resorts
-- `base_w.json`, `base_ne.json`: base map vectors for the two windows
-- `hs_*.jpg`, `el_*.png`: shaded relief and elevation rasters
-- `leaflet.js`, `leaflet.css`: Leaflet 1.9.4 (BSD-2-Clause), bundled so the page has no CDN dependency
-- `scripts/build.py`: the script that built the data files from the raw downloads (for reference; it expects the raw inputs locally)
+| Path | What it is |
+|---|---|
+| `index.html` | The page (styles and script inline) |
+| `layers.json` | Outlook bands, article regions, SNOTEL stations and resorts |
+| `base_w.json`, `base_ne.json` | Base map vectors for the two windows |
+| `hs_*.jpg`, `el_*.png` | Shaded relief and elevation rasters |
+| `leaflet.js`, `leaflet.css` | Leaflet 1.9.4 (BSD-2-Clause), bundled so the page has no CDN dependency |
+| `data/raw/` | The primary data pulled for this build: CPC outlooks, SNOTEL readings, OpenSkiMap ski areas, resort list, unboosted hillshades, station names |
+| `scripts/browser_fetch.js` | Console snippets used to pull CPC, OpenSkiMap and terrain data |
+| `scripts/snotel_reports.md` | The NRCS Report Generator requests behind the SNOTEL files |
+| `scripts/select_resorts.py` | Builds `data/raw/resorts.json` (resorts, passes, nearest SNOTEL stations) |
+| `scripts/fetch_natural_earth.sh` | Downloads the Natural Earth layers (about 130 MB, not committed) |
+| `scripts/make_boundaries.js` | Converts US Census boundaries from `us-atlas` to GeoJSON |
+| `scripts/build.py` | Builds every data file the page loads, plus the header ridgelines |
+
+## Rebuild from the raw data
+
+```bash
+npm install                      # leaflet, us-atlas, topojson-client
+pip install -r requirements.txt  # shapely, numpy, pillow
+./scripts/fetch_natural_earth.sh
+npm run boundaries
+python scripts/select_resorts.py
+python scripts/build.py
+```
+
+Run from the repository root. With the committed `data/raw/` this reproduces `layers.json`, `base_*.json` and the hillshades exactly.
+To refresh the forecast or snowpack, pull new CPC and SNOTEL data as described in `scripts/browser_fetch.js` and `scripts/snotel_reports.md`, then rerun the last two steps.

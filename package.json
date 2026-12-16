@@ -1,0 +1,13 @@
+{
+  "name": "el-nino-ski-map",
+  "private": true,
+  "description": "Interactive guide to the 2026-27 super El Niño ski season",
+  "scripts": {
+    "boundaries": "node scripts/make_boundaries.js"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
+  }
+}

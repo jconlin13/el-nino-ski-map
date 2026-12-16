@@ -1,0 +1,4 @@
+node_modules/
+data/natural_earth/
+data/boundaries/
+__pycache__/

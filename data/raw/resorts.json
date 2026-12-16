@@ -1,0 +1,1379 @@
+[
+{
+"name": "Palisades Tahoe",
+"pass_": "Ikon",
+"region": "Lake Tahoe",
+"win": "W",
+"lon": -120.251,
+"lat": 39.1924,
+"base_m": 1890,
+"top_m": 2666,
+"runs_km": 76.2,
+"osm_id": "fa7bea0bfe372c06b3cccc3e8113949837d688fb",
+"web": "https://www.palisadestahoe.com",
+"snotel": [
+[
+"CA:784",
+1.3,
+8010,
+82
+],
+[
+"CA:848",
+6.9,
+6750,
+89
+],
+[
+"CA:809",
+8.7,
+6760,
+75
+]
+]
+},
+{
+"name": "Northstar",
+"pass_": "Epic",
+"region": "Lake Tahoe",
+"win": "W",
+"lon": -120.1371,
+"lat": 39.2588,
+"base_m": 1921,
+"top_m": 2625,
+"runs_km": 85.7,
+"osm_id": "717fe0e81e226ce0361fb10dc24e9f863eeda6ba",
+"web": "https://www.northstarcalifornia.com/",
+"snotel": [
+[
+"CA:834",
+6.2,
+6500,
+81
+],
+[
+"CA:809",
+9.8,
+6760,
+75
+],
+[
+"CA:784",
+13.5,
+8010,
+82
+]
+]
+},
+{
+"name": "Heavenly",
+"pass_": "Epic",
+"region": "Lake Tahoe",
+"win": "W",
+"lon": -119.912,
+"lat": 38.9397,
+"base_m": 2025,
+"top_m": 3037,
+"runs_km": 94.9,
+"osm_id": "3f61859b47be735a77df9b1b9e102edbeb529286",
+"web": "https://www.skiheavenly.com/",
+"snotel": [
+[
+"CA:518",
+1.8,
+8540,
+72
+],
+[
+"CA:508",
+10.0,
+7740,
+53
+],
+[
+"CA:1050",
+11.7,
+8580,
+75
+]
+]
+},
+{
+"name": "Kirkwood",
+"pass_": "Epic",
+"region": "Lake Tahoe",
+"win": "W",
+"lon": -120.0647,
+"lat": 38.6738,
+"base_m": 2382,
+"top_m": 2884,
+"runs_km": 48.1,
+"osm_id": "718db266e6e9ec76a5003a404aec69a657b3ab33",
+"web": "https://www.kirkwood.com/",
+"snotel": [
+[
+"CA:1067",
+5.8,
+8360,
+138
+],
+[
+"CA:1049",
+9.2,
+8050,
+117
+],
+[
+"CA:356",
+14.2,
+8060,
+94
+]
+]
+},
+{
+"name": "Sugar Bowl",
+"pass_": "Ikon",
+"region": "Lake Tahoe",
+"win": "W",
+"lon": -120.3357,
+"lat": 39.3007,
+"base_m": 2108,
+"top_m": 2550,
+"runs_km": 45.1,
+"osm_id": "fa95641c38a689ebebd96aa62b6ee049115fbeee",
+"web": "https://www.sugarbowl.com/",
+"snotel": [
+[
+"CA:428",
+3.9,
+6890,
+105
+],
+[
+"CA:834",
+13.0,
+6500,
+81
+],
+[
+"CA:784",
+13.7,
+8010,
+82
+]
+]
+},
+{
+"name": "Sierra-at-Tahoe",
+"pass_": "Ikon",
+"region": "Lake Tahoe",
+"win": "W",
+"lon": -120.079,
+"lat": 38.7962,
+"base_m": 2030,
+"top_m": 2693,
+"runs_km": 31.6,
+"osm_id": "0558a46359e12971010ba1ba17046a6bf304e6af",
+"web": "https://www.sierraattahoe.com/",
+"snotel": [
+[
+"CA:463",
+5.9,
+7650,
+77
+],
+[
+"CA:1067",
+13.3,
+8360,
+138
+],
+[
+"CA:508",
+13.7,
+7740,
+53
+]
+]
+},
+{
+"name": "Mt. Rose",
+"pass_": "Independent",
+"region": "Lake Tahoe",
+"win": "W",
+"lon": -119.8838,
+"lat": 39.3194,
+"base_m": 2419,
+"top_m": 2916,
+"runs_km": 33.3,
+"osm_id": "7e9c9c28d2694a3b49ad5d70e6a3c8d59dc75cbd",
+"web": "https://skirose.com/",
+"snotel": [
+[
+"NV:652",
+1.0,
+8810,
+115
+],
+[
+"NV:340",
+15.9,
+8240,
+113
+],
+[
+"NV:615",
+17.3,
+7860,
+129
+]
+]
+},
+{
+"name": "Mammoth Mountain",
+"pass_": "Ikon",
+"region": "Eastern Sierra",
+"win": "W",
+"lon": -119.0205,
+"lat": 37.6391,
+"base_m": 2457,
+"top_m": 3360,
+"runs_km": 101.2,
+"osm_id": "ba4944ecd2e640acedf666287f228427b607680e",
+"web": "https://www.mammothmountain.com/",
+"snotel": [
+[
+"CA:846",
+51.8,
+9400,
+85
+]
+]
+},
+{
+"name": "Alta",
+"pass_": "Ikon",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.6245,
+"lat": 40.579,
+"base_m": 2602,
+"top_m": 3217,
+"runs_km": 70.5,
+"osm_id": "317407e2fb14035f61d6d927530f04e42b3a277b",
+"web": "https://www.alta.com/",
+"snotel": [
+[
+"UT:766",
+3.1,
+9170,
+114
+],
+[
+"UT:366",
+4.3,
+8790,
+100
+],
+[
+"UT:628",
+8.9,
+8940,
+74
+]
+]
+},
+{
+"name": "Snowbird",
+"pass_": "Ikon",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.6523,
+"lat": 40.5672,
+"base_m": 2365,
+"top_m": 3340,
+"runs_km": 104,
+"osm_id": "8cbbb46cdace32e91492bfe6abd8014ed16328e6",
+"web": "https://www.snowbird.com/",
+"snotel": [
+[
+"UT:766",
+0.6,
+9170,
+114
+],
+[
+"UT:366",
+7.0,
+8790,
+100
+],
+[
+"UT:628",
+10.3,
+8940,
+74
+]
+]
+},
+{
+"name": "Brighton",
+"pass_": "Ikon",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.58,
+"lat": 40.592,
+"base_m": 2666,
+"top_m": 3185,
+"runs_km": 44.9,
+"osm_id": "ab2b5807422f8a412c013e32e73b521f76a65d98",
+"web": "https://brightonresort.com/",
+"snotel": [
+[
+"UT:366",
+0.8,
+8790,
+100
+],
+[
+"UT:814",
+5.3,
+9260,
+108
+],
+[
+"UT:766",
+7.1,
+9170,
+114
+]
+]
+},
+{
+"name": "Solitude",
+"pass_": "Ikon",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.6038,
+"lat": 40.6123,
+"base_m": 2439,
+"top_m": 3051,
+"runs_km": 49.6,
+"osm_id": "b40e925163e2330550f940711b8571409fafb3a4",
+"web": "https://solitudemountain.com/",
+"snotel": [
+[
+"UT:366",
+2.4,
+8790,
+100
+],
+[
+"UT:628",
+5.9,
+8940,
+74
+],
+[
+"UT:814",
+6.1,
+9260,
+108
+]
+]
+},
+{
+"name": "Deer Valley",
+"pass_": "Ikon",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.4832,
+"lat": 40.615,
+"base_m": 1964,
+"top_m": 2912,
+"runs_km": 189.6,
+"osm_id": "b7a200210f3dac1b9a5ca7b71429e6205c8c413e",
+"web": "https://www.deervalley.com/",
+"snotel": [
+[
+"UT:814",
+4.3,
+9260,
+108
+],
+[
+"UT:366",
+8.5,
+8790,
+100
+],
+[
+"UT:628",
+13.8,
+8940,
+74
+]
+]
+},
+{
+"name": "Park City",
+"pass_": "Epic",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.5487,
+"lat": 40.6543,
+"base_m": 2101,
+"top_m": 3041,
+"runs_km": 261.2,
+"osm_id": "3dad9d62b112c018cb658fd1eb49bcd41c96f257",
+"web": "https://parkcitymountain.com/",
+"snotel": [
+[
+"UT:814",
+3.7,
+9260,
+108
+],
+[
+"UT:366",
+6.7,
+8790,
+100
+],
+[
+"UT:628",
+7.5,
+8940,
+74
+]
+]
+},
+{
+"name": "Snowbasin",
+"pass_": "Ikon",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.8626,
+"lat": 41.2012,
+"base_m": 1939,
+"top_m": 2835,
+"runs_km": 91.3,
+"osm_id": "423504a1fa53bcfbe5bf956f0cd48c12868c7f06",
+"web": "https://www.snowbasin.com/",
+"snotel": [
+[
+"UT:332",
+20.6,
+7690,
+88
+],
+[
+"UT:333",
+20.8,
+5970,
+95
+],
+[
+"UT:582",
+22.9,
+6540,
+73
+]
+]
+},
+{
+"name": "Sundance",
+"pass_": "Independent",
+"region": "Wasatch",
+"win": "W",
+"lon": -111.5884,
+"lat": 40.3798,
+"base_m": 1858,
+"top_m": 2514,
+"runs_km": 34.5,
+"osm_id": "745a3b9611363f0f1ca4f55e5403f39dede94ebb",
+"web": "https://www.sundanceresort.com/",
+"snotel": [
+[
+"UT:820",
+5.9,
+8180,
+115
+],
+[
+"UT:1039",
+10.9,
+7750,
+120
+],
+[
+"UT:766",
+21.9,
+9170,
+114
+]
+]
+},
+{
+"name": "Brian Head",
+"pass_": "Independent",
+"region": "Southern Utah",
+"win": "W",
+"lon": -112.847,
+"lat": 37.6911,
+"base_m": 2928,
+"top_m": 3325,
+"runs_km": 37.8,
+"osm_id": "d17554e2aaa5a02bbc98023dd1f5cf4e17c6107e",
+"web": "https://www.brianhead.com",
+"snotel": [
+[
+"UT:390",
+9.9,
+9600,
+121
+],
+[
+"UT:626",
+13.6,
+9830,
+193
+],
+[
+"UT:853",
+13.8,
+9150,
+126
+]
+]
+},
+{
+"name": "Vail",
+"pass_": "Epic",
+"region": "Central Colorado",
+"win": "W",
+"lon": -106.3507,
+"lat": 39.603,
+"base_m": 2452,
+"top_m": 3526,
+"runs_km": 221.5,
+"osm_id": "88a22ba23468cf120025366ef40f004c9043546e",
+"web": "https://www.vail.com",
+"snotel": [
+[
+"CO:842",
+3.0,
+10290,
+55
+],
+[
+"CO:1041",
+13.8,
+8530,
+64
+],
+[
+"CO:1040",
+16.6,
+9500,
+60
+]
+]
+},
+{
+"name": "Beaver Creek",
+"pass_": "Epic",
+"region": "Central Colorado",
+"win": "W",
+"lon": -106.5305,
+"lat": 39.5998,
+"base_m": 2259,
+"top_m": 3484,
+"runs_km": 167.3,
+"osm_id": "1185f0916cf0cbf03f6b75c9d1449b86afb1516d",
+"web": "https://www.beavercreek.com/",
+"snotel": [
+[
+"CO:1040",
+1.2,
+9500,
+60
+],
+[
+"CO:1041",
+1.7,
+8530,
+64
+],
+[
+"CO:842",
+13.0,
+10290,
+55
+]
+]
+},
+{
+"name": "Breckenridge",
+"pass_": "Epic",
+"region": "Central Colorado",
+"win": "W",
+"lon": -106.0785,
+"lat": 39.4754,
+"base_m": 2918,
+"top_m": 3913,
+"runs_km": 117.3,
+"osm_id": "27206747b07d41c64659c2ffd8753c554127752d",
+"web": "https://www.breckenridge.com/",
+"snotel": [
+[
+"CO:415",
+8.1,
+10500,
+56
+],
+[
+"CO:531",
+12.8,
+11600,
+78
+],
+[
+"CO:485",
+14.7,
+11310,
+73
+]
+]
+},
+{
+"name": "Keystone",
+"pass_": "Epic",
+"region": "Central Colorado",
+"win": "W",
+"lon": -105.9344,
+"lat": 39.5718,
+"base_m": 2829,
+"top_m": 3742,
+"runs_km": 126.4,
+"osm_id": "7d855b81e131f7cb7bdbc7b55e47a18d3ccb5e67",
+"web": "http://keystoneresort.com/",
+"snotel": [
+[
+"CO:505",
+10.0,
+11110,
+50
+],
+[
+"CO:935",
+11.2,
+11030,
+50
+],
+[
+"CO:602",
+11.7,
+11410,
+64
+]
+]
+},
+{
+"name": "Copper Mountain",
+"pass_": "Ikon",
+"region": "Central Colorado",
+"win": "W",
+"lon": -106.1612,
+"lat": 39.4777,
+"base_m": 2959,
+"top_m": 3756,
+"runs_km": 115,
+"osm_id": "0bab3102857cf4c7243d3db844c283a24413fa28",
+"web": "https://www.coppercolorado.com/",
+"snotel": [
+[
+"CO:415",
+1.6,
+10500,
+56
+],
+[
+"CO:485",
+11.3,
+11310,
+73
+],
+[
+"CO:531",
+15.6,
+11600,
+78
+]
+]
+},
+{
+"name": "Arapahoe Basin",
+"pass_": "Ikon",
+"region": "Central Colorado",
+"win": "W",
+"lon": -105.8746,
+"lat": 39.6267,
+"base_m": 3289,
+"top_m": 3802,
+"runs_km": 67.1,
+"osm_id": "1e281ff389476a82150ad7ef7be5f1ea48edd5e5",
+"web": "https://www.arapahoebasin.com/",
+"snotel": [
+[
+"CO:505",
+2.2,
+11110,
+50
+],
+[
+"CO:602",
+5.8,
+11410,
+64
+],
+[
+"CO:935",
+8.7,
+11030,
+50
+]
+]
+},
+{
+"name": "Loveland",
+"pass_": "Independent",
+"region": "Central Colorado",
+"win": "W",
+"lon": -105.9107,
+"lat": 39.6789,
+"base_m": 3318,
+"top_m": 3866,
+"runs_km": 55.9,
+"osm_id": "1dd2321e1ddaeaba8ad3d040cd145bd2ad08c028",
+"web": "https://www.skiloveland.com/",
+"snotel": [
+[
+"CO:602",
+0.9,
+11410,
+64
+],
+[
+"CO:505",
+5.1,
+11110,
+50
+],
+[
+"CO:970",
+9.5,
+10430,
+63
+]
+]
+},
+{
+"name": "Winter Park",
+"pass_": "Ikon",
+"region": "Central Colorado",
+"win": "W",
+"lon": -105.778,
+"lat": 39.8639,
+"base_m": 2771,
+"top_m": 3654,
+"runs_km": 125.8,
+"osm_id": "eac3283b22abc1d56081b11e2c4867209961f982",
+"web": "https://www.winterparkresort.com",
+"snotel": [
+[
+"CO:335",
+6.7,
+11300,
+83
+],
+[
+"CO:970",
+15.6,
+10430,
+63
+],
+[
+"CO:564",
+17.9,
+9700,
+71
+]
+]
+},
+{
+"name": "Steamboat",
+"pass_": "Ikon",
+"region": "Northern Colorado",
+"win": "W",
+"lon": -106.7752,
+"lat": 40.4554,
+"base_m": 2102,
+"top_m": 3213,
+"runs_km": 121.2,
+"osm_id": "5267096488ef4504f32f94de066e28cd88b7830e",
+"web": "https://www.steamboat.com/",
+"snotel": [
+[
+"CO:457",
+8.7,
+8240,
+62
+],
+[
+"CO:709",
+10.2,
+9390,
+58
+],
+[
+"CO:825",
+12.4,
+10610,
+68
+]
+]
+},
+{
+"name": "Aspen Snowmass",
+"pass_": "Ikon",
+"region": "Central Colorado",
+"win": "W",
+"lon": -106.9502,
+"lat": 39.1864,
+"base_m": 2474,
+"top_m": 3815,
+"runs_km": 143.2,
+"osm_id": "03b56bd47b26c384d82474a2fb4b3fbc3a0c4a31",
+"web": "https://www.aspensnowmass.com/four-mountains/snowmass",
+"snotel": [
+[
+"CO:669",
+20.6,
+9190,
+87
+],
+[
+"CO:737",
+20.9,
+10640,
+88
+],
+[
+"CO:1141",
+28.1,
+10710,
+110
+]
+]
+},
+{
+"name": "Crested Butte",
+"pass_": "Epic",
+"region": "Central Colorado",
+"win": "W",
+"lon": -106.9436,
+"lat": 38.8967,
+"base_m": 2782,
+"top_m": 3621,
+"runs_km": 76.2,
+"osm_id": "c7ba44969ddc615ea94968125fc96d9b584c388f",
+"web": "https://www.skicb.com/",
+"snotel": [
+[
+"CO:380",
+0.9,
+10190,
+76
+],
+[
+"CO:737",
+16.0,
+10640,
+88
+],
+[
+"CO:1141",
+20.1,
+10710,
+110
+]
+]
+},
+{
+"name": "Monarch",
+"pass_": "Independent",
+"region": "Central Colorado",
+"win": "W",
+"lon": -106.3427,
+"lat": 38.514,
+"base_m": 3260,
+"top_m": 3598,
+"runs_km": 37.6,
+"osm_id": "cbf5bcc5f265cec9368d353e2ab6ecb6c9e41a4c",
+"web": "https://skimonarch.com/",
+"snotel": [
+[
+"CO:701",
+2.8,
+10790,
+115
+],
+[
+"CO:1100",
+20.8,
+10420,
+121
+],
+[
+"CO:1128",
+25.5,
+11490,
+113
+]
+]
+},
+{
+"name": "Telluride",
+"pass_": "Epic",
+"region": "Southern Colorado",
+"win": "W",
+"lon": -107.8468,
+"lat": 37.9174,
+"base_m": 2662,
+"top_m": 3812,
+"runs_km": 115.9,
+"osm_id": "c036edc54d4fe7d4c6f93de5b9f3dcaff34a5a64",
+"web": "https://tellurideskiresort.com",
+"snotel": [
+[
+"CO:713",
+12.0,
+11060,
+150
+],
+[
+"CO:629",
+13.1,
+10030,
+109
+],
+[
+"CO:586",
+14.8,
+10190,
+92
+]
+]
+},
+{
+"name": "Purgatory",
+"pass_": "Independent",
+"region": "Southern Colorado",
+"win": "W",
+"lon": -107.8361,
+"lat": 37.6233,
+"base_m": 2696,
+"top_m": 3291,
+"runs_km": 79.7,
+"osm_id": "d49fdfd2f5342d1e1eab66865e90d86f5c620763",
+"web": "https://www.purgatory.ski/",
+"snotel": [
+[
+"CO:387",
+4.8,
+8990,
+71
+],
+[
+"CO:780",
+9.8,
+10660,
+107
+],
+[
+"CO:739",
+15.4,
+9160,
+81
+]
+]
+},
+{
+"name": "Wolf Creek",
+"pass_": "Independent",
+"region": "Southern Colorado",
+"win": "W",
+"lon": -106.7859,
+"lat": 37.4642,
+"base_m": 3128,
+"top_m": 3585,
+"runs_km": 62.7,
+"osm_id": "0509d7d69847b7f5da4850cc299a909099d5382f",
+"web": "https://wolfcreekski.com/",
+"snotel": [
+[
+"CO:874",
+2.2,
+10930,
+108
+],
+[
+"CO:840",
+5.0,
+10140,
+74
+],
+[
+"CO:580",
+23.0,
+11070,
+100
+]
+]
+},
+{
+"name": "Taos",
+"pass_": "Ikon",
+"region": "Northern New Mexico",
+"win": "W",
+"lon": -105.4509,
+"lat": 36.5789,
+"base_m": 2850,
+"top_m": 3794,
+"runs_km": 63.7,
+"osm_id": "8faa21d51bf5725e795c0972acbe92178a458347",
+"web": "https://www.skitaos.com/",
+"snotel": [
+[
+"NM:1168",
+0.6,
+11020,
+83
+],
+[
+"NM:715",
+16.6,
+9840,
+21
+],
+[
+"NM:1170",
+21.8,
+9330,
+33
+]
+]
+},
+{
+"name": "Ski Santa Fe",
+"pass_": "Independent",
+"region": "Northern New Mexico",
+"win": "W",
+"lon": -105.7895,
+"lat": 35.7913,
+"base_m": 3151,
+"top_m": 3686,
+"runs_km": 30.3,
+"osm_id": "7ba787e59e18c7270741425fea002c1f18d20ab3",
+"web": "https://www.skisantafe.com/",
+"snotel": [
+[
+"NM:922",
+2.2,
+11480,
+62
+],
+[
+"NM:921",
+9.5,
+8220,
+70
+],
+[
+"NM:854",
+22.3,
+11110,
+48
+]
+]
+},
+{
+"name": "Angel Fire",
+"pass_": "Independent",
+"region": "Northern New Mexico",
+"win": "W",
+"lon": -105.2488,
+"lat": 36.3794,
+"base_m": 2617,
+"top_m": 3256,
+"runs_km": 56.4,
+"osm_id": "34ac08b56aded0d8451d6ca515d06a2f6dbb0b59",
+"web": "https://www.angelfireresort.com/",
+"snotel": [
+[
+"NM:1170",
+8.0,
+9330,
+33
+],
+[
+"NM:934",
+11.7,
+10210,
+50
+],
+[
+"NM:1168",
+29.2,
+11020,
+83
+]
+]
+},
+{
+"name": "Stowe",
+"pass_": "Epic",
+"region": "Northern Vermont",
+"win": "NE",
+"lon": -72.7899,
+"lat": 44.5283,
+"base_m": 400,
+"top_m": 1112,
+"runs_km": 71.3,
+"osm_id": "250dde2234669632d4f5d31783530c50b53ec9b4",
+"web": "https://www.stowe.com"
+},
+{
+"name": "Jay Peak",
+"pass_": "Independent",
+"region": "Northern Vermont",
+"win": "NE",
+"lon": -72.5127,
+"lat": 44.9353,
+"base_m": 560,
+"top_m": 1166,
+"runs_km": 49.5,
+"osm_id": "e1a32fce69402dd1c018c22b0216990d077531fa",
+"web": "https://jaypeakresort.com/"
+},
+{
+"name": "Smugglers' Notch",
+"pass_": "Independent",
+"region": "Northern Vermont",
+"win": "NE",
+"lon": -72.7701,
+"lat": 44.5733,
+"base_m": 340,
+"top_m": 1112,
+"runs_km": 49.2,
+"osm_id": "4e33ba5d0c4bb24ebff1c1270b9d8ec5f86f3f92",
+"web": "https://www.smuggs.com/"
+},
+{
+"name": "Sugarbush",
+"pass_": "Ikon",
+"region": "Northern Vermont",
+"win": "NE",
+"lon": -72.9113,
+"lat": 44.1524,
+"base_m": 460,
+"top_m": 1238,
+"runs_km": 80.5,
+"osm_id": "51088afbd7eaf31cf6e677c0b2b6e3ca621754ba",
+"web": "https://www.sugarbush.com/"
+},
+{
+"name": "Mad River Glen",
+"pass_": "Independent",
+"region": "Northern Vermont",
+"win": "NE",
+"lon": -72.9245,
+"lat": 44.1975,
+"base_m": 502,
+"top_m": 1106,
+"runs_km": 27.5,
+"osm_id": "556e089aeadb5ea6194bd0456cb5548a0fa22bd6",
+"web": "https://www.madriverglen.com"
+},
+{
+"name": "Killington",
+"pass_": "Ikon",
+"region": "Southern Vermont",
+"win": "NE",
+"lon": -72.7889,
+"lat": 43.6113,
+"base_m": 354,
+"top_m": 1262,
+"runs_km": 112.9,
+"osm_id": "ac774efde21231d04a2cd3a7b6cfd380dfcb4bef",
+"web": "https://www.killington.com/"
+},
+{
+"name": "Okemo",
+"pass_": "Epic",
+"region": "Southern Vermont",
+"win": "NE",
+"lon": -72.7333,
+"lat": 43.4073,
+"base_m": 353,
+"top_m": 1012,
+"runs_km": 77.6,
+"osm_id": "d4448911efd5d54eb529fc721be379ebee786c8f",
+"web": "https://www.okemo.com"
+},
+{
+"name": "Stratton",
+"pass_": "Ikon",
+"region": "Southern Vermont",
+"win": "NE",
+"lon": -72.9024,
+"lat": 43.1011,
+"base_m": 607,
+"top_m": 1183,
+"runs_km": 77.8,
+"osm_id": "856ac5fd0830012a280f9d3939ff687676b429c1",
+"web": "https://www.stratton.com/"
+},
+{
+"name": "Mount Snow",
+"pass_": "Epic",
+"region": "Southern Vermont",
+"win": "NE",
+"lon": -72.9071,
+"lat": 42.9601,
+"base_m": 591,
+"top_m": 1093,
+"runs_km": 61.4,
+"osm_id": "74dd4473e21693f4e2d2fdfb66ed5eee9493d4cc",
+"web": "https://www.mountsnow.com/"
+},
+{
+"name": "Sugarloaf",
+"pass_": "Ikon",
+"region": "Maine",
+"win": "NE",
+"lon": -70.3158,
+"lat": 45.049,
+"base_m": 425,
+"top_m": 1269,
+"runs_km": 78.5,
+"osm_id": "ba6f009c039cdf1008684fbf790a3fef14ec068a",
+"web": "https://www.sugarloaf.com/"
+},
+{
+"name": "Sunday River",
+"pass_": "Ikon",
+"region": "Maine",
+"win": "NE",
+"lon": -70.8779,
+"lat": 44.4747,
+"base_m": 249,
+"top_m": 955,
+"runs_km": 85.6,
+"osm_id": "54bceeb62ccd2209e50b8dc7e06b8daa1727ce34",
+"web": "https://www.sundayriver.com/"
+},
+{
+"name": "Loon",
+"pass_": "Ikon",
+"region": "White Mountains",
+"win": "NE",
+"lon": -71.6395,
+"lat": 44.0457,
+"base_m": 262,
+"top_m": 928,
+"runs_km": 50.2,
+"osm_id": "84db66751dfc13969441d94cb66617193fe7407d",
+"web": "https://www.loonmtn.com/"
+},
+{
+"name": "Cannon",
+"pass_": "Independent",
+"region": "White Mountains",
+"win": "NE",
+"lon": -71.702,
+"lat": 44.1685,
+"base_m": 574,
+"top_m": 1230,
+"runs_km": 43.5,
+"osm_id": "fc60aa0866f0d633caaf1891d089663d53d43ab4",
+"web": "https://www.cannonmt.com/"
+},
+{
+"name": "Bretton Woods",
+"pass_": "Ikon",
+"region": "White Mountains",
+"win": "NE",
+"lon": -71.4686,
+"lat": 44.2509,
+"base_m": 487,
+"top_m": 912,
+"runs_km": 48.8,
+"osm_id": "92fcb6dd76ddb1d1b1374e2d308a6f4939d46817",
+"web": "https://www.brettonwoods.com/winter_sports/alpine/overview"
+},
+{
+"name": "Wildcat",
+"pass_": "Epic",
+"region": "White Mountains",
+"win": "NE",
+"lon": -71.2322,
+"lat": 44.2573,
+"base_m": 593,
+"top_m": 1211,
+"runs_km": 25.7,
+"osm_id": "0df6f2636ac79f4cfabf19a4d6954d6b8e00d01a",
+"web": "https://www.skiwildcat.com/"
+},
+{
+"name": "Attitash",
+"pass_": "Epic",
+"region": "White Mountains",
+"win": "NE",
+"lon": -71.2355,
+"lat": 44.0738,
+"base_m": 190,
+"top_m": 695,
+"runs_km": 39.2,
+"osm_id": "513237f93d127ca8e5cdbcd527ac3c99cef7c6ed",
+"web": "https://www.attitash.com/"
+},
+{
+"name": "Whiteface",
+"pass_": "Independent",
+"region": "Adirondacks",
+"win": "NE",
+"lon": -73.8827,
+"lat": 44.3621,
+"base_m": 372,
+"top_m": 1333,
+"runs_km": 42.9,
+"osm_id": "d8b3d7d48706c9ce19bd6ba147c156ae89574ad8",
+"web": "https://www.whiteface.com/"
+},
+{
+"name": "Hunter",
+"pass_": "Epic",
+"region": "Catskills",
+"win": "NE",
+"lon": -74.225,
+"lat": 42.2031,
+"base_m": 502,
+"top_m": 969,
+"runs_km": 31.4,
+"osm_id": "0220b9172bf819d9b5fbd07c2f2218a8cfabb864",
+"web": "https://www.huntermtn.com"
+}
+]
