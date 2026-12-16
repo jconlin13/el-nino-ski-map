@@ -745,18 +745,18 @@ function renderRanks(){
   }
 }
 const TAKE = {
-  a:['Late December–January: the odds favor above-normal precipitation in the Sierra and northern New Mexico, while northern Utah\'s odds are no better than usual', [
+  a:['Late December–January: the odds favor above-normal precipitation in the Sierra and northern New Mexico, while northern Utah\'s odds are no better than usual and New England is likely to run warm', [
      ['Sierra Nevada', 'NOAA gives the Tahoe resorts and Mammoth a 40–50% chance of above-normal precipitation for December–February.'],
      ['Northern Utah', 'Odds of above-normal precipitation are no better than usual (33%).'],
      ['Central Colorado', 'Odds only slightly better than usual (33–40%), and the I-70 resorts are starting from behind, at roughly 55–72% of median snowpack.'],
      ['Northern New Mexico', 'The same 40–50% chance of above-normal precipitation as the Sierra.'],
      ['Northeast', 'Slightly better-than-usual odds of above-normal precipitation, outweighed by 50–60% odds of a warmer winter, so elevation matters.']]],
-  b:['March: better-than-usual odds of above-normal precipitation spread east over Colorado, southern Utah and New Mexico', [
+  b:['March: better-than-usual odds of above-normal precipitation spread east over Colorado, southern Utah and New Mexico, while New England is likely to run warm', [
      ['Sierra Nevada', 'Holds at 40–50% odds of above-normal precipitation for February–April.'],
      ['Utah', 'Brian Head at 40–50% odds of above-normal precipitation; the Wasatch at 33–40%.'],
      ['Colorado', 'Every resort on the map at 40–50%. Southern Colorado is already ahead: the SNOTEL sites near Telluride are at 117% of median.'],
      ['Northern New Mexico', '40–50% odds, in line with the experts’ late-season picks.'],
-     ['Northeast', 'Stays warm-leaning.']]]
+     ['Northeast', '50–60% odds of a warmer-than-normal February–April. Most resorts also have slightly better-than-usual odds of above-normal precipitation, so it may fall as rain down low.']]]
 };
 function renderTake(){ $('take-h').textContent = TAKE[state.win][0]; $('take-p').innerHTML = TAKE[state.win][1].map(([a, t]) => `<li><b>${esc(a)}</b>${esc(t)}</li>`).join(''); }
 
