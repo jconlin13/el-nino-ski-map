@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to ski this El Niño winter</title>
+<meta name="claude:search" content="An interactive newspaper-style map guide to where to ski in the 2026–27 super El Niño winter. Two maps, the Western mountains and the Northeast, show NOAA seasonal outlook odds, past super El Niño snowpack, this season's snowpack and destination resorts, with a toggle between late December–January and March. Toggleable layers, an Epic/Ikon pass filter and animated snowfall, storm tracks and atmospheric rivers explain the forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+/* Design: newspaper graphics desk. White ground, near-black ink, one red accent for "act here", a blue/brown diverging scale for above/below-normal precipitation. */
+:root{color-scheme:light dark;--ui:light-dark(#003153,#2f6d9e);--link:light-dark(#003153,#8cc4ea);--on-ui:#fff;--band:light-dark(#0b2b45,#061a2b);--band2:light-dark(#1d4a6e,#12324d);--ice:#9fd6f7;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9edf0);--muted:light-dark(#5a636b,#9aa7b1);--rule:light-dark(#dcdfe2,#2b363d);--panel:light-dark(#eaf3f9,#132634);--accent:#e3120b;--slate:light-dark(#2e6f8e,#7fb4cf);--water:light-dark(#dde7ed,#0c1418);--land:light-dark(#fbfbf9,#1c262d);--state:light-dark(#a3acb4,#53626c);--road:light-dark(#d8d1c6,#3b4248)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+/* fixed-width digits where figures sit in columns */
+.rk,.pp,.lg,.stamp,.fig b{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--link)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ui);outline-offset:2px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{background:var(--band);color:#f3f7fa;padding-top:24px;position:relative}
+header .ridge{display:block;width:100%;height:clamp(54px,8vw,96px);margin-top:8px}
+header .ridge .back{fill:var(--band2)}header .ridge .front{fill:var(--bg)}
+header .cap{position:absolute;right:16px;bottom:-18px;font-size:12px;color:var(--muted);max-width:60%;text-align:right}
+@media(max-width:700px){header .cap{display:none}}
+.tab{display:inline-block;border-radius:4px;background:#dcefff;color:#0b2b45;font-weight:600;font-size:13px;padding:4px 8px;margin-bottom:12px}
+header h1{font-size:clamp(30px,4.2vw,48px);max-width:36ch}
+.dek{font-size:17px;color:#bcd0df;max-width:66ch;margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+/* Each figure is a one-line headline: the number leads, the claim follows, the source sits underneath */
+.fig h2{font-size:clamp(21px,2.1vw,26px);line-height:1.15}
+.fig h2 b{color:var(--ice)}
+.fig span{font-size:13px;color:#a9bfd0;display:block;margin-top:8px}
+@media(max-width:700px){.figs{grid-template-columns:1fr}}
+/* How-to strip: three numbered steps that mirror the controls below, then one line of use cases */
+.how{padding-top:12px}
+.how h2{font-family:"Libre Franklin",sans-serif;font-size:13px;font-weight:600;margin-bottom:8px;color:var(--ui)}
+.how ol{list-style:none;margin:0;padding:0;counter-reset:s;max-width:1000px}
+/* one row per step: number, label, explanation; labels share a column so every row lines up */
+.how li{counter-increment:s;display:grid;grid-template-columns:24px 200px minmax(0,1fr);gap:4px 12px;align-items:start;padding:8px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}
+.how li:first-child{border-top:0;padding-top:2px}
+.how li::before{content:counter(s);width:22px;height:22px;border-radius:50%;background:var(--ui);color:var(--on-ui);font-weight:600;font-size:12px;display:grid;place-items:center;margin-top:1px}
+.how li>b{font-weight:600}
+.how .tri{color:var(--accent)}
+.how .ly{font-weight:500}
+.how p{font-size:14px;color:var(--muted);margin:10px 0 0}
+@media(max-width:700px){.how li{grid-template-columns:24px minmax(0,1fr)}.how li>b,.how li>span{grid-column:2}}
+</style>
+<header class="band"><div class="wrap">
+  <span class="tab">El Niño ski guide · 2026–27</span>
+  <h1>El Niño is tilting this winter toward the Sierra and the Southwest</h1>
+  <div class="figs">
+    <div class="fig"><h2><b>40–50%</b> chance of above-normal precipitation at Tahoe and Taos this winter</h2><span>NOAA, December–February outlook. Pure chance is 33%.</span></div>
+    <div class="fig"><h2><b>Since 1982,</b> El Niño winters have brought above-average March snow to Colorado and Utah</h2><span>OpenSnow, in the article. NOAA's February–April outlook tilts the same way.</span></div>
+    <div class="fig"><h2><b>50–60%</b> chance the Northeast's winter is warmer than normal</h2><span>NOAA, December–February outlook. More rain, less snow down low.</span></div>
+  </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Ridgelines drawn from real elevation profiles across the Colorado Rockies"><path class="back" d="M0,100 L0.0,75.8 L3.3,45.0 L6.7,45.5 L10.0,46.0 L13.4,46.5 L16.7,46.5 L20.1,46.5 L23.4,50.0 L26.8,53.5 L30.1,57.0 L33.4,57.0 L36.8,57.0 L40.1,55.3 L43.5,53.7 L46.8,52.0 L50.2,52.0 L53.5,52.0 L56.9,53.3 L60.2,54.7 L63.5,56.0 L66.9,56.0 L70.2,59.7 L73.6,63.3 L76.9,67.0 L80.3,67.0 L83.6,67.0 L87.0,64.8 L90.3,62.7 L93.6,60.5 L97.0,60.5 L100.3,60.5 L103.7,52.2 L107.0,43.8 L110.4,35.5 L113.7,35.5 L117.1,35.5 L120.4,35.3 L123.7,35.2 L127.1,35.0 L130.4,35.0 L133.8,35.0 L137.1,36.2 L140.5,37.3 L143.8,38.5 L147.2,38.5 L150.5,38.5 L153.8,36.8 L157.2,35.2 L160.5,33.5 L163.9,33.5 L167.2,33.5 L170.6,30.0 L173.9,26.5 L177.3,23.0 L180.6,23.0 L183.9,24.5 L187.3,26.0 L190.6,27.5 L194.0,27.5 L197.3,27.5 L200.7,27.0 L204.0,26.5 L207.4,26.0 L210.7,26.0 L214.0,26.0 L217.4,24.5 L220.7,23.0 L224.1,21.5 L227.4,21.5 L230.8,21.5 L234.1,22.8 L237.5,24.2 L240.8,25.5 L244.1,25.5 L247.5,25.5 L250.8,24.0 L254.2,22.5 L257.5,21.0 L260.9,21.0 L264.2,21.0 L267.6,19.7 L270.9,18.3 L274.2,17.0 L277.6,17.0 L280.9,17.0 L284.3,21.8 L287.6,26.7 L291.0,31.5 L294.3,31.5 L297.7,31.5 L301.0,29.3 L304.3,27.2 L307.7,25.0 L311.0,25.0 L314.4,25.0 L317.7,25.0 L321.1,25.0 L324.4,25.0 L327.8,25.0 L331.1,24.3 L334.4,23.7 L337.8,23.0 L341.1,23.0 L344.5,23.0 L347.8,22.3 L351.2,21.7 L354.5,21.0 L357.9,21.0 L361.2,21.0 L364.5,20.3 L367.9,19.7 L371.2,19.0 L374.6,19.0 L377.9,19.0 L381.3,20.7 L384.6,22.3 L388.0,24.0 L391.3,24.0 L394.6,24.0 L398.0,22.5 L401.3,21.0 L404.7,19.5 L408.0,19.5 L411.4,19.5 L414.7,19.5 L418.1,19.5 L421.4,19.5 L424.7,19.5 L428.1,20.5 L431.4,21.5 L434.8,22.5 L438.1,22.5 L441.5,22.5 L444.8,24.7 L448.2,26.8 L451.5,29.0 L454.8,29.0 L458.2,29.0 L461.5,32.0 L464.9,35.0 L468.2,38.0 L471.6,38.0 L474.9,38.0 L478.3,40.8 L481.6,43.7 L484.9,46.5 L488.3,46.5 L491.6,46.5 L495.0,44.3 L498.3,42.2 L501.7,40.0 L505.0,40.0 L508.4,40.0 L511.7,36.0 L515.1,32.0 L518.4,28.0 L521.7,28.0 L525.1,28.0 L528.4,27.7 L531.8,27.3 L535.1,27.0 L538.5,27.0 L541.8,27.0 L545.2,27.7 L548.5,28.3 L551.8,29.0 L555.2,29.0 L558.5,31.2 L561.9,33.3 L565.2,35.5 L568.6,35.5 L571.9,35.5 L575.3,38.8 L578.6,42.2 L581.9,45.5 L585.3,45.5 L588.6,45.5 L592.0,46.7 L595.3,47.8 L598.7,49.0 L602.0,49.0 L605.4,49.0 L608.7,49.2 L612.0,49.3 L615.4,49.5 L618.7,49.5 L622.1,49.5 L625.4,49.8 L628.8,50.2 L632.1,50.5 L635.5,50.5 L638.8,50.5 L642.1,50.5 L645.5,50.5 L648.8,50.5 L652.2,50.5 L655.5,50.5 L658.9,50.8 L662.2,51.2 L665.6,51.5 L668.9,51.5 L672.2,50.5 L675.6,49.5 L678.9,48.5 L682.3,48.5 L685.6,48.5 L689.0,49.3 L692.3,50.2 L695.7,51.0 L699.0,51.0 L702.3,51.0 L705.7,51.3 L709.0,51.7 L712.4,52.0 L715.7,52.0 L719.1,52.0 L722.4,51.7 L725.8,51.3 L729.1,51.0 L732.4,51.0 L735.8,51.0 L739.1,49.8 L742.5,48.7 L745.8,47.5 L749.2,47.5 L752.5,47.5 L755.9,46.5 L759.2,45.5 L762.5,44.5 L765.9,44.5 L769.2,44.5 L772.6,45.2 L775.9,45.8 L779.3,46.5 L782.6,46.5 L786.0,46.5 L789.3,49.2 L792.6,51.8 L796.0,54.5 L799.3,54.5 L802.7,55.2 L806.0,55.8 L809.4,56.5 L812.7,56.5 L816.1,56.5 L819.4,56.8 L822.7,57.2 L826.1,57.5 L829.4,57.5 L832.8,57.5 L836.1,56.3 L839.5,55.2 L842.8,54.0 L846.2,54.0 L849.5,54.0 L852.8,53.0 L856.2,52.0 L859.5,51.0 L862.9,51.0 L866.2,51.0 L869.6,51.3 L872.9,51.7 L876.3,52.0 L879.6,52.0 L882.9,52.0 L886.3,52.2 L889.6,52.3 L893.0,52.5 L896.3,52.5 L899.7,52.5 L903.0,52.3 L906.4,52.2 L909.7,52.0 L913.0,52.0 L916.4,53.0 L919.7,54.0 L923.1,55.0 L926.4,55.0 L929.8,55.0 L933.1,54.5 L936.5,54.0 L939.8,53.5 L943.1,53.5 L946.5,53.5 L949.8,52.3 L953.2,51.2 L956.5,50.0 L959.9,50.0 L963.2,50.0 L966.6,50.0 L969.9,50.0 L973.2,50.0 L976.6,50.0 L979.9,50.0 L983.3,52.2 L986.6,54.3 L990.0,56.5 L993.3,56.5 L996.7,56.5 L1000.0,83.5 L1000,100 Z"/><path class="front" d="M0,100 L0.0,95.8 L3.3,75.0 L6.7,75.5 L10.0,76.0 L13.4,76.5 L16.7,76.5 L20.1,76.5 L23.4,76.2 L26.8,75.8 L30.1,75.5 L33.4,75.5 L36.8,75.5 L40.1,74.7 L43.5,73.8 L46.8,73.0 L50.2,73.0 L53.5,73.0 L56.9,72.0 L60.2,71.0 L63.5,70.0 L66.9,70.0 L70.2,67.5 L73.6,65.0 L76.9,62.5 L80.3,62.5 L83.6,62.5 L87.0,61.0 L90.3,59.5 L93.6,58.0 L97.0,58.0 L100.3,58.0 L103.7,58.3 L107.0,58.7 L110.4,59.0 L113.7,59.0 L117.1,59.0 L120.4,59.0 L123.7,59.0 L127.1,59.0 L130.4,59.0 L133.8,59.0 L137.1,57.8 L140.5,56.7 L143.8,55.5 L147.2,55.5 L150.5,55.5 L153.8,54.0 L157.2,52.5 L160.5,51.0 L163.9,51.0 L167.2,51.0 L170.6,51.5 L173.9,52.0 L177.3,52.5 L180.6,52.5 L183.9,53.3 L187.3,54.2 L190.6,55.0 L194.0,55.0 L197.3,55.0 L200.7,55.2 L204.0,55.3 L207.4,55.5 L210.7,55.5 L214.0,55.5 L217.4,51.5 L220.7,47.5 L224.1,43.5 L227.4,43.5 L230.8,43.5 L234.1,45.7 L237.5,47.8 L240.8,50.0 L244.1,50.0 L247.5,50.0 L250.8,48.7 L254.2,47.3 L257.5,46.0 L260.9,46.0 L264.2,46.0 L267.6,45.3 L270.9,44.7 L274.2,44.0 L277.6,44.0 L280.9,44.0 L284.3,42.3 L287.6,40.7 L291.0,39.0 L294.3,39.0 L297.7,39.0 L301.0,43.3 L304.3,47.7 L307.7,52.0 L311.0,52.0 L314.4,50.8 L317.7,49.7 L321.1,48.5 L324.4,48.5 L327.8,48.5 L331.1,47.5 L334.4,46.5 L337.8,45.5 L341.1,45.5 L344.5,45.5 L347.8,41.5 L351.2,37.5 L354.5,33.5 L357.9,33.5 L361.2,33.5 L364.5,31.7 L367.9,29.8 L371.2,28.0 L374.6,28.0 L377.9,28.0 L381.3,30.2 L384.6,32.3 L388.0,34.5 L391.3,34.5 L394.6,34.5 L398.0,32.0 L401.3,29.5 L404.7,27.0 L408.0,27.0 L411.4,27.0 L414.7,31.7 L418.1,36.3 L421.4,41.0 L424.7,41.0 L428.1,42.7 L431.4,44.3 L434.8,46.0 L438.1,46.0 L441.5,46.0 L444.8,44.0 L448.2,42.0 L451.5,40.0 L454.8,40.0 L458.2,40.0 L461.5,38.2 L464.9,36.3 L468.2,34.5 L471.6,34.5 L474.9,34.5 L478.3,34.3 L481.6,34.2 L484.9,34.0 L488.3,34.0 L491.6,34.0 L495.0,33.0 L498.3,32.0 L501.7,31.0 L505.0,31.0 L508.4,31.0 L511.7,29.8 L515.1,28.7 L518.4,27.5 L521.7,27.5 L525.1,27.5 L528.4,29.8 L531.8,32.2 L535.1,34.5 L538.5,34.5 L541.8,34.5 L545.2,32.5 L548.5,30.5 L551.8,28.5 L555.2,28.5 L558.5,33.8 L561.9,39.2 L565.2,44.5 L568.6,44.5 L571.9,44.5 L575.3,44.5 L578.6,44.5 L581.9,44.5 L585.3,44.5 L588.6,44.5 L592.0,43.2 L595.3,41.8 L598.7,40.5 L602.0,40.5 L605.4,40.5 L608.7,37.2 L612.0,33.8 L615.4,30.5 L618.7,30.5 L622.1,30.5 L625.4,28.7 L628.8,26.8 L632.1,25.0 L635.5,25.0 L638.8,25.0 L642.1,25.0 L645.5,25.0 L648.8,25.0 L652.2,25.0 L655.5,25.0 L658.9,24.7 L662.2,24.3 L665.6,24.0 L668.9,24.0 L672.2,23.0 L675.6,22.0 L678.9,21.0 L682.3,21.0 L685.6,21.0 L689.0,23.0 L692.3,25.0 L695.7,27.0 L699.0,27.0 L702.3,27.0 L705.7,23.0 L709.0,19.0 L712.4,15.0 L715.7,15.0 L719.1,15.0 L722.4,16.2 L725.8,17.3 L729.1,18.5 L732.4,18.5 L735.8,18.5 L739.1,21.3 L742.5,24.2 L745.8,27.0 L749.2,27.0 L752.5,27.0 L755.9,29.8 L759.2,32.7 L762.5,35.5 L765.9,35.5 L769.2,35.5 L772.6,36.3 L775.9,37.2 L779.3,38.0 L782.6,38.0 L786.0,38.0 L789.3,39.5 L792.6,41.0 L796.0,42.5 L799.3,42.5 L802.7,44.0 L806.0,45.5 L809.4,47.0 L812.7,47.0 L816.1,47.0 L819.4,48.0 L822.7,49.0 L826.1,50.0 L829.4,50.0 L832.8,50.0 L836.1,52.3 L839.5,54.7 L842.8,57.0 L846.2,57.0 L849.5,57.0 L852.8,56.7 L856.2,56.3 L859.5,56.0 L862.9,56.0 L866.2,56.0 L869.6,57.5 L872.9,59.0 L876.3,60.5 L879.6,60.5 L882.9,60.5 L886.3,63.2 L889.6,65.8 L893.0,68.5 L896.3,68.5 L899.7,68.5 L903.0,70.8 L906.4,73.2 L909.7,75.5 L913.0,75.5 L916.4,78.3 L919.7,81.2 L923.1,84.0 L926.4,84.0 L929.8,84.0 L933.1,84.2 L936.5,84.3 L939.8,84.5 L943.1,84.5 L946.5,84.5 L949.8,84.0 L953.2,83.5 L956.5,83.0 L959.9,83.0 L963.2,83.0 L966.6,82.2 L969.9,81.3 L973.2,80.5 L976.6,80.5 L979.9,80.5 L983.3,80.3 L986.6,80.2 L990.0,80.0 L993.3,80.0 L996.7,80.0 L1000.0,99.2 L1000,100 Z"/></svg>
+  <span class="cap">Ridgelines: elevation profiles across the Colorado Rockies at 39.55°N and 39.05°N</span>
+</header>
+<div class="wrap">
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">How to use this map</h2>
+    <ol>
+      <li><b>Choose when you'd go</b><span>Late Dec–Jan or March, in the bar below. Odds, resort colors and rankings all switch with it.</span></li>
+      <li><b>Choose a region</b><span>The West or the Northeast. Click any ▲ for its odds, snowpack and the experts' picks; <span class="tri">red ▲</span> are the top three for your window.</span></li>
+      <li><b>Read the shading</b><span><span class="ly">Precipitation</span> (the default) is NOAA's chance of above-normal precipitation, rain or snow. <span class="ly">Temperature</span> is the chance of a warmer winter, which turns more of it to rain. Best bets: blue on Precipitation, not red on Temperature.</span></li>
+      <li><b>Add layers</b><span>In the panel at left (on a phone, tap Layers): <span class="ly">This season so far</span> for snow already on the ground, <span class="ly">Past super El Niños</span> for how snowpack fared in 1983, 1998 and 2016, and <span class="ly">High terrain</span> for where elevation helps.</span></li>
+      <li><b>Toggle animation layers</b><span><span class="ly">Snowfall</span> is densest where precipitation odds are highest and turns to rain below the snow level you set; <span class="ly">Snow building up</span> fills ground above that level. <span class="ly">Storm tracks</span> and <span class="ly">Atmospheric rivers</span> sketch how El Niño steers storms. All are illustrations, not storm forecasts.</span></li>
+    </ol>
+    <p>Use it to pick where and when to book, compare the mountains on your pass with the Pass filter, and see which regions are starting the season ahead or behind.</p>
+  </section>
+</div>
+
+<style>
+.bar{position:sticky;top:0;z-index:1100;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:8px;padding-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--ui);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px}
+.seg button{transition:background-color .15s ease,color .15s ease}
+.seg button:not([aria-pressed=true]):hover{background:var(--panel)}
+.seg button[aria-pressed=true]{background:var(--ui);color:var(--on-ui)}
+.seg.sm button{min-height:36px;padding:0 12px;font-size:14px;font-weight:500}
+.lbl{font-size:13px;color:var(--muted)}
+.maptabs{display:none}
+.laybtn{display:none;margin-left:auto;border:1px solid var(--ui);background:var(--ui);color:var(--on-ui);border-radius:8px;min-height:40px;padding:0 16px;font-weight:600;cursor:pointer}
+@media(max-width:999px){.maptabs{display:inline-flex}.laybtn{display:inline-block}}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <span class="lbl">Trip window</span>
+    <div class="seg" role="group" aria-label="Trip window">
+      <button id="w-a" aria-pressed="true">Late Dec–Jan</button>
+      <button id="w-b" aria-pressed="false">March</button>
+    </div>
+    <div class="seg maptabs" role="group" aria-label="Map">
+      <button id="t-W" aria-pressed="true">West</button>
+      <button id="t-NE" aria-pressed="false">Northeast</button>
+    </div>
+    <button class="laybtn" id="laybtn" aria-expanded="false" aria-controls="side">Layers</button>
+  </div>
+</div>
+
+<style>
+main.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding-top:16px}
+#side{display:flex;flex-direction:column;gap:16px;font-size:14px}
+/* desktop: the panel scrolls on its own beside the maps, so it never pushes the sections below further down */
+@media(min-width:1000px){#side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 76px);overflow-y:auto;padding-right:8px}}
+#side h3{font-family:"Libre Franklin",sans-serif;font-size:13px;font-weight:600;margin:0 0 8px}
+.grp{border-top:1px solid var(--rule);padding-top:12px}
+.row{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.row input{width:18px;height:18px;accent-color:var(--ui);margin:0}
+.row small{color:var(--muted);display:block;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer;font-size:14px}
+.chips button{transition:background-color .15s ease,border-color .15s ease}
+.chips button:not([aria-pressed=true]):hover{background:var(--panel)}
+.chips button[aria-pressed=true]{border-color:var(--ui);background:var(--ui);color:var(--on-ui)}
+.slider{display:none;flex-direction:column;gap:2px;margin-top:4px}
+.slider.on{display:flex}
+.slider input{width:100%;accent-color:var(--ui)}
+#locator{width:100%;height:auto;display:block}
+#locator .st{fill:var(--panel);stroke:var(--state);stroke-width:.4}
+#locator .box{fill:none;stroke:var(--ink);stroke-width:1.2}
+#locator .box.on{stroke:var(--ui);stroke-width:2.4}
+.maps{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.mapcard{position:relative;border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.mapcard h2{font-size:20px;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.mapcard h2 small{font-family:"Libre Franklin",sans-serif;font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.map{height:660px;background:var(--water)}
+.stamp{font-size:13px;color:var(--muted);margin:8px 0 0}
+@media(max-width:999px){
+  main.wrap{grid-template-columns:minmax(0,1fr)}
+  #side{order:2;position:fixed;inset:auto 0 0 0;z-index:1200;background:var(--bg);border-top:2px solid var(--ink);max-height:70vh;overflow:auto;padding:12px 16px 24px;transform:translateY(105%);transition:transform .25s ease}
+  #side.open{transform:none}
+  .maps{grid-template-columns:minmax(0,1fr)}
+  .mapcard.hide{display:none}
+  .map{height:min(68vh,95vw);min-height:340px}
+  #locator{display:none}
+  .closeside{display:block!important;position:sticky;top:0;z-index:2}
+}
+.closeside{display:none;margin-left:auto;border:1px solid var(--ui);background:var(--ui);color:var(--on-ui);min-height:40px;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer}
+</style>
+<main class="wrap">
+  <aside id="side" aria-label="Map layers">
+    <button class="closeside" id="closeside">Done</button>
+    <svg id="locator" viewBox="0 0 300 170" role="img" aria-label="Locator map showing the West and Northeast windows. Select a box to jump to that map."></svg>
+    <div class="grp" id="legend" aria-live="polite"></div>
+    <div class="grp">
+      <h3>Forecast odds (NOAA)</h3>
+      <div class="seg sm" role="group" aria-label="Forecast variable">
+        <button id="v-precip" aria-pressed="true">Precipitation</button>
+        <button id="v-temp" aria-pressed="false">Temperature</button>
+        <button id="v-off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>Layers</h3>
+      <label class="row"><input type="checkbox" id="L-art" checked><span>Article's regions<small>Where the article says more, less or unclear</small></span></label>
+      <label class="row"><input type="checkbox" id="L-ana"><span>Past super El Niños<small>SNOTEL snowpack, avg. of 1983, 1998, 2016</small></span></label>
+      <label class="row"><input type="checkbox" id="L-now"><span>This season so far<small>SNOTEL snowpack, Dec. 16, 2026</small></span></label>
+      <label class="row"><input type="checkbox" id="L-hi"><span>High terrain<small>Ground above 9,000 ft (West) / 3,000 ft (Northeast), summit labels</small></span></label>
+    </div>
+    <div class="grp">
+      <h3>Animations</h3>
+      <label class="row"><input type="checkbox" id="A-fall" checked><span>Snowfall<small>Density follows NOAA's odds of above-normal precipitation; rain below the snow level</small></span></label>
+      <label class="row"><input type="checkbox" id="A-cap"><span>Snow building up<small>Fills terrain above the snow level, faster where above-normal precipitation is likelier</small></span></label>
+      <label class="row"><input type="checkbox" id="A-jet"><span>Storm tracks<small>Schematic El Niño jet stream and nor'easter path</small></span></label>
+      <label class="row"><input type="checkbox" id="A-ar"><span>Atmospheric rivers<small>Schematic moisture plumes into California</small></span></label>
+      <div class="slider" id="sl-W"><label class="lbl" for="snowW">West snow level: <b id="snowWv"></b></label><input type="range" id="snowW" min="1200" max="3300" step="100" value="2100"></div>
+      <div class="slider" id="sl-NE"><label class="lbl" for="snowNE">Northeast snow level: <b id="snowNEv"></b></label><input type="range" id="snowNE" min="0" max="1200" step="50" value="500"></div>
+    </div>
+    <div class="grp">
+      <h3>Pass</h3>
+      <div class="chips" role="group" aria-label="Pass filter">
+        <button data-pass="All" aria-pressed="true">All</button>
+        <button data-pass="Epic" aria-pressed="false">Epic</button>
+        <button data-pass="Ikon" aria-pressed="false">Ikon</button>
+        <button data-pass="Independent" aria-pressed="false">Independent</button>
+      </div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="maps">
+      <div class="mapcard" id="card-W"><h2>The West <small>Sierra Nevada, Utah, Colorado, northern New Mexico</small></h2><div class="map" id="map-W" aria-label="Map of Western ski resorts"></div></div>
+      <div class="mapcard" id="card-NE"><h2>The Northeast <small>New England and upstate New York</small></h2><div class="map" id="map-NE" aria-label="Map of Northeastern ski resorts"></div></div>
+    </div>
+    <p class="stamp" id="stamp">Loading map data…</p>
+  </section>
+</main>
+
+<style>
+.take{padding:24px 0 8px}
+.take h2,.best h3,.experts h2,.methods summary{color:var(--ui)}
+:root[data-theme=dark] .take h2,:root[data-theme=dark] .best h3,:root[data-theme=dark] .experts h2,:root[data-theme=dark] .methods summary{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.take h2,.best h3,.experts h2,.methods summary){color:var(--ink)}}
+.take h2{font-size:clamp(24px,2.8vw,32px);max-width:30ch}
+.take p{max-width:70ch;margin:10px 0 0;font-size:17px}
+.take ul{max-width:70ch;margin:10px 0 0;padding-left:20px;font-size:17px}
+.take li{margin:5px 0}
+.best{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:20px 0 8px}
+.best h3{font-size:20px;margin-bottom:4px}
+.best .note{font-size:13px;color:var(--muted);margin:0 0 12px}
+.rk{list-style:none;margin:0;padding:0}
+.rk li{border-top:1px solid var(--rule)}
+.rk button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,230px);gap:4px 12px;width:100%;padding:12px 8px;cursor:pointer;align-items:center}
+.rk button:focus-visible{outline:2px solid var(--ui)}
+.rk .n{font-weight:600;color:var(--muted);font-size:14px}
+.rk .nm{font-weight:600}
+.rk .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.rk .od{font-size:13px;color:var(--muted)}
+.rk .track{height:10px;background:var(--panel);position:relative;margin-bottom:4px}
+.rk .fill{position:absolute;inset:0 auto 0 0}
+.rk .tick{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink);left:33%}
+.rk button{border-radius:8px;transition:background-color .15s ease}
+.rk button:hover{background:var(--panel)}
+/* signature mark: the same ▲ as the map, red for the top three */
+.rk .mk{font-size:12px;margin-right:8px;color:var(--ink)}.rk .mk.top{color:var(--accent)}
+@media(max-width:800px){.best{grid-template-columns:minmax(0,1fr)}.rk button{grid-template-columns:22px minmax(0,1fr)}.rk button>span:last-child{grid-column:2}}
+</style>
+<section class="wrap take" aria-live="polite">
+  <h2 id="take-h"></h2>
+  <ul id="take-p"></ul>
+</section>
+<section class="wrap best">
+  <div><h3>West: best odds of above-normal precipitation</h3><p class="note">Ranked by NOAA's odds of above-normal precipitation for the window, then by the nearest SNOTEL sites in past super El Niños. The tick marks 33%, pure chance.</p><ol class="rk" id="rk-W"></ol></div>
+  <div><h3>Northeast</h3><p class="note">No SNOTEL network here, so the ranking uses NOAA's odds, then summit elevation.</p><ol class="rk" id="rk-NE"></ol></div>
+</section>
+
+<style>
+.experts{border-top:1px solid var(--rule);margin-top:16px;padding:22px 0}
+.experts h2{font-size:24px;margin-bottom:12px}
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ex div{border-top:3px solid var(--ui);padding-top:8px;font-size:15px}
+.ex b{display:block;font-size:15px}
+.ex span{color:var(--muted);font-size:13px}
+.quote{font-family:"Source Serif 4",Georgia,serif;font-size:24px;margin:18px 0 0;max-width:40ch}
+@media(max-width:900px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap experts">
+  <h2>What the forecasters in the article told skiers</h2>
+  <div class="ex">
+    <div><b>Sam Collentine</b><span>OpenSnow</span><p>Northern New Mexico and southern Colorado (Taos, Ski Santa Fe, Wolf Creek, Telluride) from late February into March, with Lake Tahoe in February and March as the backup.</p></div>
+    <div><b>Chad Merrill</b><span>AccuWeather</span><p>Western Colorado, Utah and the Sierra, with the high-elevation resorts the safest bets. Be in place before a storm, since atmospheric rivers can close roads.</p></div>
+    <div><b>Paul Pastelok</b><span>AccuWeather</span><p>Colorado should get enough snow in the heart of the season.</p></div>
+    <div><b>Judah Cohen</b><span>M.I.T.</span><p>When in doubt, Utah.</p></div>
+  </div>
+  <p class="quote">El Niño “tilts the odds, not the outcome.” <span class="lbl" style="font-family:'Libre Franklin',sans-serif;font-size:14px">Sam Collentine, OpenSnow, in the article</span></p>
+</section>
+
+<style>
+.methods{border-top:1px solid var(--rule);padding:20px 0 48px;font-size:15px}
+.methods summary{cursor:pointer;font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.methods .cols{columns:2 340px;column-gap:32px}
+.methods p,.methods li{max-width:70ch;break-inside:avoid}
+.methods h3{font-family:"Libre Franklin",sans-serif;font-size:14px;font-weight:600;margin:16px 0 4px;break-after:avoid}
+</style>
+<section class="wrap methods">
+  <details>
+    <summary>Sources and method</summary>
+    <div class="cols">
+      <h3>Editorial source</h3>
+      <p>David Goodman, “A Super El Niño Is Here. What Does It Mean for Skiing?”, The New York Times, Nov. 6, 2026. The expert picks above are summarized in our words.</p>
+      <h3>Forecast odds</h3>
+      <p>NOAA Climate Prediction Center three-month outlooks issued Nov. 19, 2026, from the National Weather Service map service. Late Dec–Jan uses the December–February outlook; March uses February–April, the season centered on March. Shading shows the probability of the above-normal (or below-normal) tercile; unshaded land is “equal chances.” Outlooks cover total precipitation, not snowfall, so the temperature outlook is a separate view. CPC updates these outlooks on the third Thursday of each month; the next release, Dec. 17, will also add a January outlook.</p>
+      <h3>Past super El Niños</h3>
+      <p>SNOTEL is the Natural Resources Conservation Service's network of automated mountain snow stations; a station named for a resort sits near it but is not the resort's own snow report. Figures are snow water equivalent as a percentage of the 1991–2020 median, averaged over 1983, 1998 and 2016 (start-of-day values): the three strongest El Niños since automated SNOTEL records began around 1980 (NOAA's new relative index counts six very strong events since 1950). Late Dec–Jan uses Feb. 1 values; March uses April 1 values. Readings of zero were treated as missing. A resort's value averages up to three SNOTEL sites within 25 km.</p>
+      <h3>This season so far</h3>
+      <p>NRCS SNOTEL, start of day Dec. 16, 2026. Early-season percentages swing widely because the median itself is small. The Northeast has no SNOTEL network, and no NRCS site lies within 25 km of Mammoth Mountain (California's own sensors are not included).</p>
+      <h3>Resorts</h3>
+      <p>Locations and lift-served elevation ranges from OpenSkiMap, built from OpenStreetMap runs and lifts; they can differ slightly from resorts' advertised figures. Pass affiliations for 2026–27; Telluride's Epic partnership was extended Dec. 7, 2026. “Independent” means neither Epic nor Ikon.</p>
+      <h3>Article regions</h3>
+      <p>Drawn on Census state and county boundaries. The article's terms are not formal regions, so these county groupings are ours: southern Colorado (the San Juan, San Luis Valley and Sangre de Cristo counties), central Colorado (Eagle, Summit, Pitkin, Lake, Chaffee, Gunnison, Grand, Clear Creek, Park and Gilpin) and central and southern Utah (Juab and Carbon southward). Northern New England is Vermont, New Hampshire and Maine; southern New England is Massachusetts, Connecticut and Rhode Island.</p>
+      <h3>Base map and terrain</h3>
+      <p>Natural Earth 1:10m land, lakes, rivers, interstates and places; shaded relief and elevation from AWS Terrain Tiles. The base map is drawn from these files rather than live OpenStreetMap tiles, because this page cannot load remote images.</p>
+      <h3>Animations</h3>
+      <p>Snowfall density is proportional to NOAA's above-normal odds; flakes turn to rain below the snow level you set. Snow build-up is illustrative: it fills ground above that level, faster where above-normal precipitation is likelier. Storm tracks and atmospheric rivers are schematics of the typical El Niño winter pattern NOAA describes (a stronger, southward-shifted Pacific jet and a weaker northern jet), not forecasts of individual storms.</p>
+      <h3>How to check this map</h3>
+      <p>Compare the shading with CPC's own outlook maps for the same seasons, and SNOTEL values with the NRCS report generator. Each resort's pop-up lists the SNOTEL sites used.</p>
+    </div>
+  </details>
+</section>
+
+<style>
+.b-land{fill:var(--land)}.b-water{fill:var(--water)}.b-river{stroke:var(--water)}.b-road{stroke:var(--road)}.b-state{stroke:var(--state)}path.ec{fill:var(--bg)}
+.leaflet-container{font-family:"Libre Franklin",system-ui,sans-serif;background:var(--water)}
+.leaflet-relief-pane{mix-blend-mode:multiply;opacity:.7}
+:root[data-theme=dark] .leaflet-relief-pane{opacity:.9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-relief-pane{opacity:.9}}
+.leaflet-snowcap-pane canvas{filter:drop-shadow(0 0 1px rgba(20,45,70,.55))}
+.lbl-st{color:var(--muted);font-style:italic;font-size:12px;white-space:nowrap;text-align:center;opacity:.85}
+.lbl-pl{color:var(--muted);font-size:12px;white-space:nowrap}
+.lbl-pl::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--muted);margin-right:4px;vertical-align:middle}
+.z-lo .lbl-pl.r4,.z-lo .lbl-pl.r5,.z-lo .lbl-pl.r6{display:none}
+.leaflet-tooltip.rl{background:transparent;border:0;box-shadow:none;padding:0 0 0 2px;font-weight:600;font-size:12px;color:var(--ink);text-shadow:0 0 2px var(--bg),0 0 2px var(--bg),0 0 3px var(--bg)}
+.leaflet-tooltip.rl::before{display:none}
+.leaflet-tooltip.rl.hot{color:var(--accent)}
+.rm{background:none;border:0}.rm svg{display:block;overflow:visible}.rm path{fill:var(--ink);stroke:var(--bg);stroke-width:1.8;stroke-linejoin:round}.rm.top path{fill:var(--accent)}
+.z-lo .leaflet-tooltip.rl:not(.hot1){display:none}
+.leaflet-tooltip.rl em{font-style:normal;font-weight:400;color:var(--muted);display:none}
+.hi .leaflet-tooltip.rl em{display:inline}
+.leaflet-tooltip.fl{background:var(--bg);border:1px solid var(--ink);border-radius:8px;color:var(--ink);font-size:12px;font-weight:600;box-shadow:none;padding:4px 8px;white-space:normal;width:150px}
+.leaflet-tooltip.fl::before{display:none}
+.jet{stroke-dasharray:3 13;animation:flow 1.1s linear infinite}
+.jet.slow{animation-duration:2.4s}
+.arflow{stroke-dasharray:2 18;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.edge{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:800;background:var(--bg);border:1px solid var(--ink);font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;display:none;pointer-events:none;white-space:nowrap}
+.edge.on{display:block}
+.fx{position:absolute;inset:0;z-index:450;pointer-events:none}
+.leaflet-popup-content-wrapper{border-radius:8px;background:var(--bg);color:var(--ink)}
+.leaflet-popup-tip{background:var(--bg)}
+.leaflet-popup-content{margin:12px 16px;font-size:14px;line-height:1.45;width:260px}
+.pp h4{font-family:"Source Serif 4",Georgia,serif;font-size:20px;margin:0}
+.pp .sub{color:var(--muted);font-size:13px;margin-bottom:8px}
+.pp dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 8px;margin:6px 0}
+.pp dt{color:var(--muted)}
+.pp dd{margin:0}
+.pp .pn{font-size:13px;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}
+/* keep tall pop-ups inside small maps */
+.leaflet-popup-content{max-height:min(45vh,330px);overflow-y:auto}
+.pp .src{font-size:12px;color:var(--muted);margin-top:8px}
+.lg{display:flex;flex-direction:column;gap:8px}
+.lg .sw{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.lg .sw i{display:inline-block;width:30px;height:12px}
+.lg .ticks{display:flex;gap:2px;font-size:12px;color:var(--muted)}
+.lg .ticks span{width:30px;text-align:center}
+.lg .k{display:flex;gap:8px;align-items:center;font-size:13px}
+.lg svg{flex:none}
+.leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--bg) 80%,transparent)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--muted)}
+.leaflet-bar a{background:var(--bg);color:var(--ink);border-bottom-color:var(--rule)}
+</style>
+
+<script src="leaflet.js"></script>
+<script>
+{
+/* ------------------------------------------------------------------
+   Where to ski this El Niño winter. All data is precomputed into
+   layers.json and base_*.json by the build script (see Methods).
+   ------------------------------------------------------------------ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FT = m => Math.round(m * 3.28084);
+const fmt = n => n.toLocaleString('en-US');
+
+/* ---- Palettes: blue = above-normal precipitation, brown = below-normal, red = warmer ---- */
+const PRECIP = {Above:{33:'#cfe1f2',40:'#93c0e2',50:'#4d93c9',60:'#1d5a96',70:'#0f3a66'}, Below:{33:'#f3dfc3',40:'#e0b27a',50:'#b97830',60:'#8a5216'}};
+const TEMP = {Above:{33:'#f9dccd',40:'#f1a385',50:'#d8604a',60:'#a8232f',70:'#7a0f1e'}, Below:{33:'#d6e6f0',40:'#9cc5de',50:'#5d9cc8',60:'#2f6ea6'}};
+const SNOW_BINS = [[0,50,'#9a5b1e'],[50,75,'#d9a35f'],[75,90,'#efd9b5'],[90,110,'#e7e9eb'],[110,130,'#a9cbe6'],[130,160,'#5b9bd0'],[160,1e9,'#1d5a96']];
+const snowColor = v => (SNOW_BINS.find(b => v >= b[0] && v < b[1]) || SNOW_BINS[3])[2];
+const WIN = {a:{seas:'DJF', label:'Late Dec–Jan', outlook:'December–February', snotelDate:'Feb. 1'}, b:{seas:'FMA', label:'March', outlook:'February–April', snotelDate:'April 1'}};
+
+/* ---- App state ---- */
+const state = {win:'a', varName:'precip', tab:'W', pass:'All',
+  L:{art:true, ana:false, now:false, hi:false}, A:{fall:!reduced, cap:false, jet:false, ar:false},
+  snow:{W:2100, NE:500}};
+try { const s = JSON.parse(localStorage.getItem('elnino-ski') || 'null'); if (s && s.pass) state.pass = s.pass; } catch(e) {}
+const save = () => { try { localStorage.setItem('elnino-ski', JSON.stringify({pass:state.pass})); } catch(e) {} };
+
+let D, BASE = {}, M = {};
+
+/* ---- Mercator helpers for the precomputed rasters ---- */
+const mercY = lat => Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360));
+function rasterXY(k, lat, lng, w, h){
+  const [s, wst, n, e] = D.bounds[k];
+  return [(lng - wst)/(e - wst)*w, (mercY(n) - mercY(lat))/(mercY(n) - mercY(s))*h];
+}
+
+/* ---- Data load with byte progress ---- */
+async function getJSON(url){
+  const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
+  return r.json();
+}
+function loadImage(src){ return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+
+async function boot(){
+  try {
+    $('stamp').textContent = 'Loading map data…';
+    [D, BASE.W, BASE.NE] = await Promise.all([getJSON('layers.json'), getJSON('base_w.json'), getJSON('base_ne.json')]);
+    const [ew, en] = await Promise.all([loadImage('el_w.png'), loadImage('el_ne.png')]);
+    const elev = {W:readElev(ew), NE:readElev(en)};
+    const issued = new Date(D.issued);
+    $('stamp').textContent = `${D.resorts.length} destination resorts · NOAA outlooks issued ${issued.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})} (next update Dec. 17) · Snowpack as of Dec. 16, 2026 · Click a resort for details`;
+    for (const k of ['W','NE']) M[k] = makeMap(k, elev[k]);
+    drawLocator();
+    bindUI();
+    applyAll();
+    requestAnimationFrame(tick);
+  } catch (err) {
+    $('stamp').textContent = 'The map data could not load. Reload the page to try again.';
+    console.error(err);
+  }
+}
+
+function readElev(im){
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(im, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height).data, e = new Float32Array(c.width*c.height);
+  for (let i = 0; i < e.length; i++) e[i] = d[i*4] * 16;   /* encoded as metres / 16 */
+  return {w:c.width, h:c.height, e};
+}
+
+/* ---- Canvas as an image overlay (for the snow build-up layer) ---- */
+const CanvasOverlay = L.ImageOverlay.extend({
+  _initImage(){
+    const c = this._image = this._url;
+    L.DomUtil.addClass(c, 'leaflet-image-layer');
+    if (this._zoomAnimated) L.DomUtil.addClass(c, 'leaflet-zoom-animated');
+    if (this.options.className) L.DomUtil.addClass(c, this.options.className);
+    c.onselectstart = L.Util.falseFn; c.onmousemove = L.Util.falseFn;
+  }
+});
+
+/* ---- Build one map ---- */
+function makeMap(k, elev){
+  const el = $('map-' + k);
+  const [s, w, n, e] = D.bounds[k];
+  const bounds = L.latLngBounds([s, w], [n, e]);
+  const map = L.map(el, {zoomSnap:0.25, maxBounds:bounds.pad(0.05), maxBoundsViscosity:0.8, attributionControl:true, zoomControl:true, preferCanvas:false});
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution('NOAA CPC · NRCS SNOTEL · OpenSkiMap/© OpenStreetMap · Natural Earth · AWS Terrain Tiles');
+  const panes = {land:210, cpc:300, relief:320, hydro:330, lines:340, art:360, hi:370, snowcap:380, flows:420, stations:610, resorts:630, labels:640};
+  for (const [p, z] of Object.entries(panes)) { map.createPane(p).style.zIndex = z; }
+  map.getPane('relief').classList.add('leaflet-relief-pane');
+  map.getPane('snowcap').classList.add('leaflet-snowcap-pane');
+  map.getPane('labels').style.pointerEvents = 'none';
+  const svg = p => L.svg({pane:p, padding:0.5});
+  const R = {land:svg('land'), cpc:svg('cpc'), hydro:svg('hydro'), lines:svg('lines'), art:svg('art'), flows:svg('flows')};
+  const B = BASE[k], css = getComputedStyle(document.documentElement);
+  const cv = v => css.getPropertyValue(v).trim();
+
+  /* Base: land, relief, water, state lines, interstates, labels */
+  const base = {};
+  L.rectangle(bounds.pad(1.5), {renderer:R.land, interactive:false, stroke:false, fillColor:'#dde7ed', fillOpacity:1, className:'b-water'}).addTo(map);
+  base.land = L.geoJSON({type:'FeatureCollection', features:B.land}, {renderer:R.land, interactive:false, style:{stroke:false, fillColor:'#fbfbf9', fillOpacity:1, className:'b-land'}}).addTo(map);
+  L.imageOverlay(`hs_${k.toLowerCase()}.jpg`, bounds, {pane:'relief', interactive:false, alt:''}).addTo(map);
+  L.geoJSON({type:'FeatureCollection', features:B.lakes}, {renderer:R.hydro, interactive:false, style:{stroke:false, fillColor:'#dde7ed', fillOpacity:1, className:'b-water'}}).addTo(map);
+  L.geoJSON({type:'FeatureCollection', features:B.rivers}, {renderer:R.hydro, interactive:false, style:{color:'#dde7ed', weight:1.1, opacity:1, className:'b-river'}}).addTo(map);
+  L.geoJSON({type:'FeatureCollection', features:B.roads}, {renderer:R.lines, interactive:false, style:{color:'#d8d1c6', weight:1, opacity:1, className:'b-road'}}).addTo(map);
+  L.geoJSON(B.states, {renderer:R.lines, interactive:false, style:{color:'#a3acb4', weight:1, opacity:.9, className:'b-state'}}).addTo(map);
+  for (const t of B.stateNames) L.marker([t.y, t.x], {pane:'labels', interactive:false, keyboard:false, icon:L.divIcon({className:'lbl-st', html:esc(t.n), iconSize:[120,14], iconAnchor:[60,7]})}).addTo(map);
+  for (const p of B.places) if (p.r <= 6) L.marker([p.y, p.x], {pane:'labels', interactive:false, keyboard:false, icon:L.divIcon({className:'lbl-pl r'+p.r, html:esc(p.n), iconSize:[110,14], iconAnchor:[3,7]})}).addTo(map);
+
+  /* Hatch pattern for "unclear" regions lives inside the art pane's SVG */
+  const obj = {k, map, el, bounds, R, elev, layers:{}, markers:[], fx:null};
+  obj.hatchId = 'hatch-' + k;
+
+  /* Particle canvas + mask */
+  const fx = document.createElement('canvas'); fx.className = 'fx'; el.appendChild(fx);
+  obj.fx = fx; obj.mask = null; obj.parts = [];
+  const edge = document.createElement('div'); edge.className = 'edge'; edge.textContent = 'Northern jet: weaker and shifted into Canada ↑'; el.appendChild(edge); obj.edge = edge;
+
+  /* Snow build-up canvas at raster resolution */
+  const cap = document.createElement('canvas'); cap.width = elev.w; cap.height = elev.h;
+  obj.cap = cap; obj.capCtx = cap.getContext('2d'); obj.capImg = obj.capCtx.createImageData(elev.w, elev.h);
+  obj.capLayer = new CanvasOverlay(cap, bounds, {pane:'snowcap', interactive:false});
+  obj.inten = null;
+
+  /* High-terrain tint from the elevation raster */
+  const hiC = document.createElement('canvas'); hiC.width = elev.w; hiC.height = elev.h;
+  const hg = hiC.getContext('2d'), hd = hg.createImageData(elev.w, elev.h), thr = k === 'W' ? 2743 : 914;
+  for (let i = 0; i < elev.e.length; i++) if (elev.e[i] >= thr) { hd.data[i*4] = 90; hd.data[i*4+1] = 70; hd.data[i*4+2] = 120; hd.data[i*4+3] = 70; }
+  hg.putImageData(hd, 0, 0);
+  obj.hiLayer = new CanvasOverlay(hiC, bounds, {pane:'hi', interactive:false});
+
+  /* Schematic flows */
+  obj.flows = buildFlows(k, map, R.flows);
+
+  /* View */
+  const view = k === 'W' ? [[34.3,-121.6],[42.0,-104.6]] : [[41.4,-76.0],[45.3,-68.2]];
+  map.fitBounds(view, {padding:[6,6]});
+  map.setMinZoom(map.getZoom() - 1);
+  const zc = () => { el.classList.toggle('z-lo', map.getZoom() < (k === 'W' ? 6.75 : 7.5)); };
+  map.on('zoomend', zc); zc();
+  map.on('moveend zoomend resize', () => { buildMask(obj); });
+  map.on('movestart zoomstart', () => { obj.moving = true; }); map.on('moveend zoomend', () => { obj.moving = false; });
+  return obj;
+}
+
+/* ---- Flow schematics (lat, lng) ---- */
+function buildFlows(k, map, renderer){
+  const g = {jet:L.layerGroup(), ar:L.layerGroup()};
+  const pj = [[33,-140],[33.6,-128],[34.3,-121],[34.4,-116],[33.6,-111],[32.6,-105],[31.7,-99],[31.8,-92],[33.2,-85],[35.6,-78.5],[38.6,-73.5],[41.6,-68],[44.5,-62]];
+  const ne = [[34.5,-77.5],[36.4,-75.2],[38.6,-73.6],[40.4,-71.6],[41.9,-69.6],[43.4,-67.5],[45,-64.5]];
+  const style = (w, o, cls) => ({renderer, interactive:false, color:'#1d3557', weight:w, opacity:o, className:cls, lineCap:'round'});
+  L.polyline(pj, style(7, .14, '')).addTo(g.jet);
+  L.polyline(pj, style(2.6, .9, 'jet')).addTo(g.jet);
+  if (k === 'W') {
+    L.tooltip({permanent:true, direction:'right', className:'fl', interactive:false}).setLatLng([33.4,-113.2]).setContent('Pacific jet: stronger, shifted south').addTo(g.jet);
+  } else {
+    L.polyline(ne, style(6, .14, '')).addTo(g.jet);
+    L.polyline(ne, style(2.2, .9, 'jet slow')).addTo(g.jet);
+    L.tooltip({permanent:true, direction:'left', className:'fl', interactive:false}).setLatLng([40.6,-71.2]).setContent('Nor’easter track: more frequent coastal storms expected').addTo(g.jet);
+  }
+  if (k === 'W') {
+    const ar1 = [[24,-152],[28,-140],[32.5,-131],[36.2,-124.5],[38.3,-120.6],[39.1,-119.4]];
+    const ar2 = [[22,-150],[26,-139],[30.5,-128],[33.6,-120.5],[34.4,-117.4]];
+    for (const a of [ar1, ar2]) {
+      L.polyline(a, {renderer, interactive:false, color:'#2e6f8e', weight:26, opacity:.16, lineCap:'round'}).addTo(g.ar);
+      L.polyline(a, {renderer, interactive:false, color:'#2e6f8e', weight:12, opacity:.18, lineCap:'round'}).addTo(g.ar);
+      L.polyline(a, {renderer, interactive:false, color:'#2e6f8e', weight:3, opacity:.95, className:'arflow', lineCap:'round'}).addTo(g.ar);
+    }
+    L.tooltip({permanent:true, direction:'right', className:'fl', interactive:false}).setLatLng([36.3,-121.9]).setContent('Atmospheric rivers: feet of Sierra snow, and flood risk').addTo(g.ar);
+  }
+  return g;
+}
+
+/* ---- Forecast-odds layer ---- */
+function setCPC(o){
+  if (o.layers.cpc) { o.map.removeLayer(o.layers.cpc); o.layers.cpc = null; }
+  if (state.varName === 'off') return;
+  const feats = (((D.cpc[o.k] || {})[state.varName] || {})[WIN[state.win].seas]) || [];
+  const pal = state.varName === 'precip' ? PRECIP : TEMP;
+  o.layers.cpc = L.geoJSON({type:'FeatureCollection', features:feats}, {renderer:o.R.cpc, interactive:false,
+    style:f => ({stroke:false, fillColor:pal[f.properties.c][f.properties.p] || '#ccc', fillOpacity:.88})}).addTo(o.map);
+}
+
+/* ---- Article regions ---- */
+function setArt(o){
+  if (o.layers.art) { o.map.removeLayer(o.layers.art); o.layers.art = null; }
+  if (!state.L.art) return;
+  const col = {more:'#1d5a96', less:'#8a5216', unclear:'#3c4650'};
+  o.layers.art = L.geoJSON({type:'FeatureCollection', features:D.art[o.k] || []}, {renderer:o.R.art,
+    style:f => ({color:col[f.properties.k], weight:2.2, opacity:.95, dashArray:f.properties.k === 'more' ? null : '6 4',
+      fillColor:f.properties.k === 'unclear' ? `url(#${o.hatchId})` : col[f.properties.k], fillOpacity:f.properties.k === 'unclear' ? 1 : .05}),
+    onEachFeature:(f, l) => l.bindPopup(`<div class="pp"><h4>${esc(f.properties.n)}</h4><div class="sub">${({more:'More snow than normal likely',less:'Less snow than normal likely',unclear:'Unclear'})[f.properties.k]}</div><p style="margin:6px 0 0">${esc(f.properties.q)}</p><div class="src">Paraphrased from the article.</div></div>`)
+  }).addTo(o.map);
+  const s = o.R.art._container;
+  if (s && !s.querySelector('#' + o.hatchId)) s.insertAdjacentHTML('afterbegin', `<defs><pattern id="${o.hatchId}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="transparent"/><line x1="0" y1="0" x2="0" y2="7" stroke="#3c4650" stroke-width="1.4" stroke-opacity=".45"/></pattern></defs>`);
+}
+
+/* ---- SNOTEL layers ---- */
+/* Stations carry NRCS names; "station" is appended so a station named for a resort isn't mistaken for the resort itself */
+const stName = s => (s.nm ? s.nm : 'SNOTEL ' + s.id) + ' station';
+function setStations(o){
+  for (const key of ['ana','now']) { if (o.layers[key]) { o.map.removeLayer(o.layers[key]); o.layers[key] = null; } }
+  if (o.k !== 'W') return;
+  const wk = state.win;
+  if (state.L.now) {
+    o.layers.now = L.layerGroup(D.snotel.map(s => L.circleMarker([s.y, s.x], {pane:'stations', radius:4.2, weight:1, color:'#2a3238', fillColor:snowColor(s.now), fillOpacity:1})
+      .bindTooltip(`${esc(stName(s))}, ${fmt(s.ft)} ft: ${s.now}% of median today`))).addTo(o.map);
+  }
+  if (state.L.ana) {
+    const key = wk === 'a' ? 'a' : 'b';
+    o.layers.ana = L.layerGroup(D.snotel.filter(s => s[key]).map(s => L.circleMarker([s.y, s.x], {pane:'stations', radius:6, weight:1.6, color:'#121212', fillColor:snowColor(s[key]), fillOpacity:1})
+      .bindTooltip(`${esc(stName(s))}, ${fmt(s.ft)} ft: ${s[key]}% of median on ${WIN[wk].snotelDate}, avg. of ${s['n'+key]} super El Niño winter${s['n'+key] > 1 ? 's' : ''}`))).addTo(o.map);
+  }
+}
+
+/* ---- Resorts ---- */
+const oddsOf = (r, w) => r['p' + w];
+function oddsScore([c, p]){ return c === 'Above' ? p + 1 : c === 'Below' ? 66 - p : 33; }
+/* Precipitation is the neutral word (rain or snow); temperature keeps warmer/colder */
+function oddsText([c, p], v){
+  if (c === 'EC') return 'Equal chances (no tilt)';
+  const hi = {33:40, 40:50, 50:60, 60:70, 70:80}[p];
+  if (v === 'temp') return `${p}–${hi}% chance ${c === 'Above' ? 'warmer' : 'colder'} than normal`;
+  return `${p}–${hi}% chance of ${c === 'Above' ? 'above' : 'below'}-normal precipitation`;
+}
+function popupHTML(r){
+  const w = state.win, P = oddsOf(r, w), T = r['t' + w];
+  const elev = `${fmt(FT(r.base_m))}–${fmt(FT(r.top_m))} ft`;
+  const an = w === 'a' ? r.ana : r.anb;
+  const rows = [
+    ['Pass', esc(r.pass)],
+    ['Precipitation', esc(oddsText(P, 'precip'))],
+    ['Temperature', esc(oddsText(T, 'temp'))],
+    ['Lift-served', `${elev} <span style="color:var(--muted)">(${fmt(r.base_m)}–${fmt(r.top_m)} m)</span>`],
+  ];
+  if (r.win === 'W') {
+    rows.push(['Past El Niños', an != null ? `${an}% of median on ${WIN[w].snotelDate}` : 'No SNOTEL site within 25 km']);
+    rows.push(['This season', r.now != null ? `${r.now}% of median (Dec. 16)` : 'No SNOTEL site within 25 km']);
+  }
+  const reg = r.region_art ? `<div class="pn"><b>Article:</b> ${esc(r.region_art.n)}, ${({more:'more snow than normal likely',less:'less snow than normal likely',unclear:'outlook unclear'})[r.region_art.k]}.</div>` : '';
+  const ex = r.ex.length ? `<div class="pn">${r.ex.map(esc).join('.<br>')}.</div>` : '';
+  /* Which snow stations the snowpack figures average: name, distance from the resort, elevation */
+  const sta = r.snd && r.snd.length ? `<div class="pn"><b>Snowpack measured at</b> (federal SNOTEL stations, not the resort's own reports):<br>${r.snd.map(([n, km, ft]) => `${esc(n)} station, ${km} km away, ${fmt(ft)} ft`).join('<br>')}</div>` : '';
+  return `<div class="pp"><h4>${esc(r.name)}</h4><div class="sub">${esc(r.region)} · ${WIN[w].label} (NOAA ${WIN[w].outlook} outlook)</div>
+    <dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${reg}${ex}${sta}
+    <div class="src">Elevations: OpenSkiMap</div></div>`;
+}
+function ranked(k){
+  const w = state.win;
+  const list = D.resorts.filter(r => r.win === k && (state.pass === 'All' || r.pass === state.pass));
+  return list.sort((a, b) => oddsScore(b['p'+w]) - oddsScore(a['p'+w]) || ((w === 'a' ? b.ana : b.anb) ?? 0) - ((w === 'a' ? a.ana : a.anb) ?? 0) || b.top_m - a.top_m);
+}
+function setResorts(o){
+  for (const m of o.markers) m.remove();
+  o.markers = [];
+  const rk = ranked(o.k), top = new Set(rk.slice(0, 3).map(r => r.name)), first = rk[0] && rk[0].name;
+  for (const r of rk) {
+    const s = Math.round(11 + Math.max(0, r.top_m - 600) / 3300 * 12), h = Math.round(s * .9), hot = top.has(r.name);
+    const icon = L.divIcon({className:'rm' + (hot ? ' top' : ''), iconSize:[s, h], iconAnchor:[s/2, h*.7],
+      html:`<svg width="${s}" height="${h}" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 1.5 L18.6 16.6 H1.4 Z"/></svg>`});
+    const m = L.marker([r.lat, r.lon], {pane:'resorts', icon, title:r.name, alt:r.name, riseOnHover:true})
+      .bindPopup(() => popupHTML(r), {maxWidth:300, offset:[0, -h*.4]})
+      .bindTooltip(`${esc(r.name)} <em>${fmt(FT(r.top_m))} ft</em>`, {permanent:true, direction:'right', offset:[s/2, -h*.15], className:'rl' + (hot ? ' hot' : '') + (r.name === first ? ' hot1' : ''), interactive:false});
+    m.resort = r;
+    m.addTo(o.map); o.markers.push(m);
+  }
+  o.el.classList.toggle('hi', state.L.hi);
+}
+
+/* ---- High terrain ---- */
+function setHi(o){ if (state.L.hi) o.hiLayer.addTo(o.map); else o.hiLayer.remove(); o.el.classList.toggle('hi', state.L.hi); }
+
+/* ---- Animation layers ---- */
+function setFlows(o){
+  state.A.jet ? o.flows.jet.addTo(o.map) : o.flows.jet.remove();
+  state.A.ar ? o.flows.ar.addTo(o.map) : o.flows.ar.remove();
+  o.edge.classList.toggle('on', state.A.jet && o.k === 'W');
+}
+
+/* Intensity raster: 0-255 where NOAA tilts toward above-normal precipitation; built in Mercator to match the elevation raster */
+function buildIntensity(o){
+  const {w, h} = o.elev, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', {willReadFrequently:true});
+  const path = coords => { for (const ring of coords) { ring.forEach(([x, y], i) => { const [px, py] = rasterXY(o.k, y, x, w, h); i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.closePath(); } };
+  const fillFeat = (geom, v) => { g.fillStyle = `rgb(${v},0,0)`; g.beginPath(); (geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates).forEach(path); g.fill('evenodd'); };
+  for (const f of BASE[o.k].land) if (f.properties.c === 'USA') fillFeat(f.geometry, 70);
+  const feats = ((D.cpc[o.k] || {}).precip || {})[WIN[state.win].seas] || [];
+  const lv = {33:120, 40:165, 50:210, 60:245, 70:255};
+  for (const f of feats.filter(f => f.properties.c === 'Below')) fillFeat(f.geometry, 25);
+  for (const f of feats.filter(f => f.properties.c === 'Above').sort((a, b) => a.properties.p - b.properties.p)) fillFeat(f.geometry, lv[f.properties.p] || 120);
+  const d = g.getImageData(0, 0, w, h).data, out = new Uint8Array(w*h);
+  for (let i = 0; i < out.length; i++) out[i] = d[i*4];
+  o.inten = out; o.capT0 = performance.now();
+}
+
+/* Particle mask in screen space: alpha = density from NOAA odds (Above only) */
+function buildMask(o){
+  if (!state.A.fall) { o.mask = null; return; }
+  const size = o.map.getSize(); if (!size.x || !size.y) return;
+  const dpr = 1, c = document.createElement('canvas'); c.width = size.x; c.height = size.y;
+  const g = c.getContext('2d', {willReadFrequently:true});
+  const feats = ((D.cpc[o.k] || {}).precip || {})[WIN[state.win].seas] || [];
+  const a = {33:.28, 40:.5, 50:.75, 60:.95, 70:1};
+  for (const f of feats.filter(f => f.properties.c === 'Above').sort((x, y) => x.properties.p - y.properties.p)) {
+    g.fillStyle = `rgba(0,0,0,${a[f.properties.p] || .28})`;
+    g.save(); g.beginPath();
+    const geom = f.geometry;
+    (geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates).forEach(poly => poly.forEach(ring => ring.forEach(([x, y], i) => {
+      const p = o.map.latLngToContainerPoint([y, x]); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); })));
+    g.clip('evenodd'); g.clearRect(0, 0, size.x, size.y); g.fillRect(0, 0, size.x, size.y); g.restore();
+  }
+  o.mask = {w:size.x, h:size.y, d:g.getImageData(0, 0, size.x, size.y).data};
+  const fx = o.fx; fx.width = size.x * dpr; fx.height = size.y * dpr;
+  const n = Math.round(size.x * size.y / 380);
+  o.parts = Array.from({length:n}, () => ({x:Math.random()*size.x, y:Math.random()*size.y, v:.5 + Math.random()*1.1, r:Math.random(), s:1.4 + Math.random()*1.8, ph:Math.random()*6.28}));
+}
+function elevAt(o, x, y){
+  const ll = o.map.containerPointToLatLng([x, y]);
+  const [px, py] = rasterXY(o.k, ll.lat, ll.lng, o.elev.w, o.elev.h);
+  const ix = px | 0, iy = py | 0;
+  if (ix < 0 || iy < 0 || ix >= o.elev.w || iy >= o.elev.h) return 0;
+  return o.elev.e[iy*o.elev.w + ix];
+}
+
+/* ---- Frame loop: particles + snow build-up ---- */
+let last = 0;
+function tick(t){
+  requestAnimationFrame(tick);
+  if (document.hidden || t - last < 40) return;     /* ~25 fps is plenty */
+  last = t;
+  for (const o of Object.values(M)) {
+    if (!o.el.offsetParent) continue;
+    drawParticles(o, t);
+    drawCap(o, t);
+  }
+}
+function drawParticles(o, t){
+  const g = o.fx.getContext('2d');
+  g.clearRect(0, 0, o.fx.width, o.fx.height);
+  if (!state.A.fall || !o.mask || o.moving) return;
+  const {w, h, d} = o.mask, lvl = state.snow[o.k], still = reduced;
+  for (const p of o.parts) {
+    if (!still) { p.y += p.v * 1.6; p.x += Math.sin(t/900 + p.ph) * .35; if (p.y > h) { p.y = -4; p.x = Math.random()*w; } }
+    const ix = p.x | 0, iy = p.y | 0; if (ix < 0 || iy < 0 || ix >= w || iy >= h) continue;
+    const a = d[(iy*w + ix)*4 + 3] / 255;
+    if (a <= p.r) continue;
+    if (elevAt(o, p.x, p.y) >= lvl) {
+      g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.283); g.fillStyle = '#fff'; g.fill();
+      g.lineWidth = 1; g.strokeStyle = 'rgba(16,40,64,.8)'; g.stroke();
+    } else {
+      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - 1.2, p.y + 7); g.lineWidth = 1.3; g.strokeStyle = 'rgba(30,60,95,.75)'; g.stroke();
+    }
+  }
+}
+function drawCap(o, t){
+  if (!state.A.cap || !o.inten) return;
+  const {w, h, e} = o.elev, lvl = state.snow[o.k], data = o.capImg.data, I = o.inten;
+  /* 7 s cycle: snow line descends from the summits to the chosen snow level, holds, then resets */
+  const cyc = reduced ? 1 : Math.min(1, ((t - o.capT0) % 7000) / 5000);
+  const top = o.k === 'W' ? 4200 : 1650, line = top - (top - lvl) * (1 - Math.pow(1 - cyc, 2));
+  for (let i = 0; i < e.length; i++) {
+    const v = I[i];
+    let a = 0;
+    if (v > 0 && e[i] >= line) a = Math.min(1, (e[i] - line) / 220) * Math.min(1, (v - 40) / 160 + .25);
+    const j = i*4; data[j] = data[j+1] = data[j+2] = 255; data[j+3] = a > 0 ? a*235 : 0;
+  }
+  o.capCtx.putImageData(o.capImg, 0, 0);
+}
+function setCap(o){
+  if (state.A.cap) { buildIntensity(o); o.capLayer.addTo(o.map); drawCap(o, performance.now()); }
+  else o.capLayer.remove();
+}
+
+/* ---- Rankings, takeaways, legend ---- */
+function renderRanks(){
+  const w = state.win;
+  for (const k of ['W','NE']) {
+    const list = ranked(k).slice(0, k === 'W' ? 8 : 5);
+    $('rk-' + k).innerHTML = list.map((r, i) => {
+      const P = r['p'+w], an = w === 'a' ? r.ana : r.anb;
+      const pct = P[0] === 'Above' ? P[1] : 33;
+      const meta = k === 'W' ? (an != null ? `Past super El Niños ${an}% · now ${r.now ?? '–'}%` : 'No nearby SNOTEL site') : `Summit ${fmt(FT(r.top_m))} ft`;
+      return `<li><button data-k="${k}" data-name="${esc(r.name)}"><span class="n">${i+1}</span><span class="nm"><span class="mk${i < 3 ? ' top' : ''}" aria-hidden="true">▲</span>${esc(r.name)}<small>${esc(r.region)} · ${esc(r.pass)}</small></span><span><div class="track"><div class="fill" style="width:${pct}%;background:${P[0] === 'Above' ? PRECIP.Above[P[1]] : 'var(--rule)'}"></div><div class="tick"></div></div><span class="od">${esc(P[0] === 'EC' ? 'No tilt' : P[1] + '%+ odds, above-normal precip.')} · ${esc(meta)}</span></span></button></li>`;
+    }).join('') || '<li style="padding:10px 0;color:var(--muted)">No resorts on this pass here.</li>';
+  }
+}
+const TAKE = {
+  a:['Late December–January: the odds favor above-normal precipitation in the Sierra and northern New Mexico, with no tilt over northern Utah', [
+     ['Sierra Nevada', 'NOAA gives the Tahoe resorts and Mammoth a 40–50% chance of above-normal precipitation for December–February.'],
+     ['Northern Utah', 'No tilt at all.'],
+     ['Central Colorado', 'Only a slight tilt (33–40%), and the I-70 resorts are starting from behind, at roughly 55–72% of median snowpack.'],
+     ['Northern New Mexico', 'The same 40–50% chance of above-normal precipitation as the Sierra.'],
+     ['Northeast', 'A slight tilt toward above-normal precipitation, outweighed by 50–60% odds of a warmer winter, so elevation matters.']]],
+  b:['March: the tilt toward above-normal precipitation spreads east over Colorado, southern Utah and New Mexico', [
+     ['Sierra Nevada', 'Holds at 40–50% odds of above-normal precipitation for February–April.'],
+     ['Utah', 'Brian Head at 40–50% odds of above-normal precipitation; the Wasatch at 33–40%.'],
+     ['Colorado', 'Every resort on the map at 40–50%. Southern Colorado is already ahead: the SNOTEL sites near Telluride are at 117% of median.'],
+     ['Northern New Mexico', '40–50% odds, in line with the experts’ late-season picks.'],
+     ['Northeast', 'Stays warm-leaning.']]]
+};
+function renderTake(){ $('take-h').textContent = TAKE[state.win][0]; $('take-p').innerHTML = TAKE[state.win][1].map(([a, t]) => `<li><b>${esc(a)}:</b> ${esc(t)}</li>`).join(''); }
+
+function swatches(pal, cat, probs){ return probs.map(p => `<i style="background:${pal[cat][p]}"></i>`).join(''); }
+function renderLegend(){
+  const parts = [];
+  if (state.varName !== 'off') {
+    const pal = state.varName === 'precip' ? PRECIP : TEMP, w1 = state.varName === 'precip' ? 'Above-normal precipitation' : 'Warmer than normal', w2 = state.varName === 'precip' ? 'Below-normal precipitation' : 'Colder than normal';
+    parts.push(`<h3>NOAA ${WIN[state.win].outlook} outlook: chance of…</h3>
+      <div class="lg"><div class="k">${w1}</div><div class="sw">${swatches(pal, 'Above', [33,40,50,60])}</div><div class="ticks"><span>33%</span><span>40%</span><span>50%</span><span>60%+</span></div>
+      <div class="k">${w2}</div><div class="sw">${swatches(pal, 'Below', [33,40,50])}</div>
+      <div class="k" style="color:var(--muted)">Unshaded land: equal chances</div></div>`);
+  }
+  parts.push(`<h3 style="margin-top:10px">Resorts</h3><div class="lg"><div class="k"><svg width="54" height="22" aria-hidden="true"><path d="M7 9 L13 19 H1 Z" style="fill:var(--ink)"/><path d="M28 3 L39 20 H17 Z" style="fill:var(--ink)"/><path d="M46 8 L53 20 H39 Z" fill="#e3120b"/></svg>Size = summit elevation; red = top three in the ranking below</div></div>`);
+  if (state.L.art) parts.push(`<div class="lg" style="margin-top:8px"><div class="k"><svg width="30" height="14"><rect x="1" y="1" width="28" height="12" fill="none" stroke="#1d5a96" stroke-width="2"/></svg>Article: more snow</div><div class="k"><svg width="30" height="14"><rect x="1" y="1" width="28" height="12" fill="none" stroke="#8a5216" stroke-width="2" stroke-dasharray="6 4"/></svg>Article: less snow</div><div class="k"><svg width="30" height="14"><defs><pattern id="lgh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#3c4650" stroke-width="1.2" stroke-opacity=".6"/></pattern></defs><rect x="1" y="1" width="28" height="12" fill="url(#lgh)" stroke="#3c4650" stroke-width="2" stroke-dasharray="6 4"/></svg>Article: unclear</div></div>`);
+  if (state.L.ana || state.L.now) parts.push(`<h3 style="margin-top:10px">SNOTEL snowpack, % of median</h3><div class="lg"><div class="sw">${SNOW_BINS.map(b => `<i style="background:${b[2]};width:26px"></i>`).join('')}</div><div class="ticks" style="gap:2px">${['<50','50','75','90','110','130','160+'].map(x => `<span style="width:26px">${x}</span>`).join('')}</div></div>`);
+  if (state.L.hi) parts.push(`<div class="lg" style="margin-top:8px"><div class="k"><i style="display:inline-block;width:30px;height:12px;background:rgba(90,70,120,.3)"></i>High terrain</div></div>`);
+  $('legend').innerHTML = parts.join('');
+}
+
+/* ---- Locator ---- */
+function drawLocator(){
+  const px = ([x, y]) => [((x + 125) / 59) * 290 + 5, ((50 - y) / 26) * 160 + 5];
+  const path = g => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(poly => poly.map(r => 'M' + r.map(c => px(c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z').join('')).join('');
+  const box = (k) => { const [s, w, n, e] = D.bounds[k]; const [x0, y0] = px([Math.max(w, -125), Math.min(n, 49.5)]), [x1, y1] = px([Math.min(e, -66), Math.max(s, 25)]); return `<rect class="box${state.tab === k ? ' on' : ''}" data-k="${k}" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${(y1-y0).toFixed(1)}"/>`; };
+  $('locator').innerHTML = D.loc.map(f => `<path class="st" d="${path(f.geometry)}"/>`).join('') + box('W') + box('NE');
+}
+
+/* ---- Apply ---- */
+function applyAll(){
+  for (const o of Object.values(M)) { setCPC(o); setArt(o); setStations(o); setResorts(o); setHi(o); setFlows(o); setCap(o); buildMask(o); }
+  renderRanks(); renderTake(); renderLegend();
+  $('sl-W').classList.toggle('on', state.A.fall || state.A.cap);
+  $('sl-NE').classList.toggle('on', state.A.fall || state.A.cap);
+}
+
+function setTab(k){
+  state.tab = k;
+  for (const x of ['W','NE']) { $('t-' + x).setAttribute('aria-pressed', x === k); }
+  if (matchMedia('(max-width:999px)').matches) { $('card-W').classList.toggle('hide', k !== 'W'); $('card-NE').classList.toggle('hide', k !== 'NE'); }
+  for (const o of Object.values(M)) { o.map.invalidateSize(); buildMask(o); }
+  drawLocator();
+}
+
+function bindUI(){
+  const press = (ids, on) => ids.forEach(id => $(id).setAttribute('aria-pressed', id === on));
+  $('w-a').onclick = () => { state.win = 'a'; press(['w-a','w-b'], 'w-a'); applyAll(); };
+  $('w-b').onclick = () => { state.win = 'b'; press(['w-a','w-b'], 'w-b'); applyAll(); };
+  for (const v of ['precip','temp','off']) $('v-' + v).onclick = () => { state.varName = v; press(['v-precip','v-temp','v-off'], 'v-' + v); applyAll(); };
+  for (const k of ['art','ana','now','hi']) { $('L-' + k).checked = state.L[k]; $('L-' + k).onchange = e => { state.L[k] = e.target.checked; applyAll(); }; }
+  for (const k of ['fall','cap','jet','ar']) { $('A-' + k).checked = state.A[k]; $('A-' + k).onchange = e => { state.A[k] = e.target.checked; applyAll(); }; }
+  document.querySelectorAll('.chips button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.pass === state.pass); b.onclick = () => {
+    state.pass = b.dataset.pass; save(); document.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b)); applyAll(); }; });
+  const ftLabel = m => `${fmt(Math.round(FT(m)/100)*100)} ft`;
+  for (const k of ['W','NE']) { const s = $('snow' + k); s.value = state.snow[k]; $('snow' + k + 'v').textContent = ftLabel(state.snow[k]);
+    s.oninput = () => { state.snow[k] = +s.value; $('snow' + k + 'v').textContent = ftLabel(state.snow[k]); }; }
+  $('t-W').onclick = () => setTab('W'); $('t-NE').onclick = () => setTab('NE');
+  $('locator').addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.k; if (k) { setTab(k); $('card-' + k).scrollIntoView({behavior:'smooth', block:'nearest'}); } });
+  const side = $('side');
+  $('laybtn').onclick = () => { side.classList.add('open'); $('laybtn').setAttribute('aria-expanded', 'true'); };
+  $('closeside').onclick = () => { side.classList.remove('open'); $('laybtn').setAttribute('aria-expanded', 'false'); };
+  for (const k of ['W','NE']) $('rk-' + k).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const o = M[b.dataset.k]; setTab(b.dataset.k);
+    const m = o.markers.find(m => m.resort.name === b.dataset.name); if (!m) return;
+    $('card-' + b.dataset.k).scrollIntoView({behavior:reduced ? 'auto' : 'smooth', block:'center'});
+    o.map.flyTo(m.getLatLng(), Math.max(o.map.getZoom(), b.dataset.k === 'W' ? 8 : 9), {duration:reduced ? 0 : .8});
+    setTimeout(() => m.openPopup(), reduced ? 0 : 850);
+  });
+  addEventListener('resize', () => { if (!matchMedia('(max-width:999px)').matches) { $('card-W').classList.remove('hide'); $('card-NE').classList.remove('hide'); } else setTab(state.tab); });
+  setTab('W');
+}
+
+boot();
+}
+</script>
+</body>
+</html>
